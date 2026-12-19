@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Call of Duty — Легендарные Операции</title>
     <style>
-        /* ===== CALL OF DUTY STYLE ДЛЯ ВСЕЙ СТРАНИЦЫ ===== */
+        /* ===== CALL OF DUTY STYLE ===== */
         body {
             margin: 0;
             background:
@@ -26,350 +26,208 @@
         body::before {
             content: "";
             position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                115deg,
-                transparent 42%,
-                rgba(255, 140, 0, 0.06) 50%,
-                transparent 58%
-            );
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(115deg, transparent 42%, rgba(255,140,0,0.06) 50%, transparent 58%);
             animation: codSweep 9s linear infinite;
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; z-index: 0;
         }
         body::after {
             content: "";
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background-image:
-                linear-gradient(rgba(255, 140, 0, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 200, 255, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(255,140,0,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
             background-size: 60px 60px;
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; z-index: 0;
             mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
             -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
         }
-        body > * {
-            position: relative;
-            z-index: 1;
-        }
+        body > * { position: relative; z-index: 1; }
 
         h1 {
-            font-size: 42px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
+            font-size: 42px; letter-spacing: 5px; text-transform: uppercase;
             margin-bottom: 30px;
             background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 12px rgba(255, 140, 0, 0.7))
-                    drop-shadow(0 0 25px rgba(0, 200, 255, 0.35));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 12px rgba(255,140,0,0.7)) drop-shadow(0 0 25px rgba(0,200,255,0.35));
             text-align: center;
         }
 
         .auth-btn {
             background: linear-gradient(90deg, #ff8c00, #00c8ff);
-            color: #05070a;
-            border: none;
-            padding: 12px 22px;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-bottom: 25px;
+            color: #05070a; border: none;
+            padding: 12px 22px; font-size: 15px; font-weight: bold;
+            letter-spacing: 1px; text-transform: uppercase;
+            border-radius: 10px; cursor: pointer; margin-bottom: 25px;
             transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
+            box-shadow: 0 0 18px rgba(255,140,0,0.55);
         }
-        .auth-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
-        }
-        .auth-btn:active {
-            transform: translateY(0);
-        }
-        .auth-btn:disabled {
-            opacity: 0.55;
-            cursor: wait;
-        }
-        .google-btn {
-            background: linear-gradient(90deg, #ff8c00, #ff6bd6);
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.6);
-        }
-        .github-btn {
-            background: linear-gradient(90deg, #00c8ff, #00b3a0);
-            box-shadow: 0 0 18px rgba(0, 200, 255, 0.55);
-        }
-        .register-btn {
-            background: linear-gradient(90deg, #ffd93b, #ff9a3b);
-            box-shadow: 0 0 18px rgba(255, 217, 59, 0.55);
-        }
+        .auth-btn:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 0 28px rgba(0,200,255,0.7); }
+        .auth-btn:active { transform: translateY(0); }
+        .auth-btn:disabled { opacity: 0.55; cursor: wait; }
+        .google-btn { background: linear-gradient(90deg, #ff8c00, #ff6bd6); }
+        .github-btn { background: linear-gradient(90deg, #00c8ff, #00b3a0); }
+        .register-btn { background: linear-gradient(90deg, #ffd93b, #ff9a3b); }
 
-        .user-info {
-            margin-bottom: 20px;
-            font-size: 16px;
-            color: #00c8ff;
-            text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
-        }
+        .user-info { margin-bottom: 20px; font-size: 16px; color: #00c8ff; text-shadow: 0 0 8px rgba(0,200,255,0.6); }
 
-        .email-auth {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
-            width: 280px;
-        }
+        .email-auth { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; width: 280px; }
         .email-auth input {
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 140, 0, 0.45);
-            background: rgba(10, 15, 10, 0.75);
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            box-shadow: inset 0 0 12px rgba(255, 140, 0, 0.15);
+            padding: 12px 14px; border-radius: 10px;
+            border: 1px solid rgba(255,140,0,0.45);
+            background: rgba(10,15,10,0.75); color: #fff; font-size: 14px;
+            outline: none; transition: border-color 0.3s, box-shadow 0.3s;
+            box-shadow: inset 0 0 12px rgba(255,140,0,0.15);
         }
-        .email-auth input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-        .email-auth input:focus {
-            border-color: #00c8ff;
-            box-shadow: 0 0 14px rgba(0, 200, 255, 0.55), inset 0 0 12px rgba(0, 200, 255, 0.15);
-        }
-        .email-auth-buttons {
-            display: flex;
-            gap: 10px;
-        }
-        .email-auth-buttons .auth-btn {
-            flex: 1;
-            margin-bottom: 0;
-        }
+        .email-auth input::placeholder { color: rgba(255,255,255,0.5); }
+        .email-auth input:focus { border-color: #00c8ff; box-shadow: 0 0 14px rgba(0,200,255,0.55), inset 0 0 12px rgba(0,200,255,0.15); }
+        .email-auth-buttons { display: flex; gap: 10px; }
+        .email-auth-buttons .auth-btn { flex: 1; margin-bottom: 0; }
 
-        .container {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 1000px;
-        }
+        .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; max-width: 1000px; }
         .card {
-            background: linear-gradient(160deg, rgba(26, 31, 26, 0.9) 0%, rgba(11, 18, 24, 0.9) 100%);
-            border: 1px solid rgba(255, 140, 0, 0.5);
-            border-radius: 16px;
-            width: 280px;
-            overflow: hidden;
+            background: linear-gradient(160deg, rgba(26,31,26,0.9) 0%, rgba(11,18,24,0.9) 100%);
+            border: 1px solid rgba(255,140,0,0.5);
+            border-radius: 16px; width: 280px; overflow: hidden;
             transition: 0.3s;
-            box-shadow:
-                0 5px 20px rgba(0, 0, 0, 0.6),
-                0 0 18px rgba(255, 140, 0, 0.25);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6), 0 0 18px rgba(255,140,0,0.25);
             position: relative;
         }
         .card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            border: 1px solid rgba(0, 200, 255, 0.25);
-            pointer-events: none;
+            content: ""; position: absolute; inset: 0; border-radius: 16px;
+            border: 1px solid rgba(0,200,255,0.25); pointer-events: none;
         }
         .card:hover {
-            transform: translateY(-10px);
-            border-color: #00c8ff;
-            box-shadow:
-                0 0 25px rgba(0, 200, 255, 0.55),
-                0 0 45px rgba(255, 140, 0, 0.45);
+            transform: translateY(-10px); border-color: #00c8ff;
+            box-shadow: 0 0 25px rgba(0,200,255,0.55), 0 0 45px rgba(255,140,0,0.45);
         }
-        .card img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            filter: saturate(1.1) contrast(1.05) brightness(0.95);
-        }
-        .info {
-            padding: 15px;
-        }
+        .card img { width: 100%; height: 160px; object-fit: cover; filter: saturate(1.1) contrast(1.05) brightness(0.95); }
+        .info { padding: 15px; }
         .info h3 {
-            margin: 0 0 10px;
-            font-size: 20px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            margin: 0 0 10px; font-size: 20px; letter-spacing: 1px; text-transform: uppercase;
             background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 6px rgba(255,140,0,0.6));
         }
-        .info p {
-            color: #c8d0c8;
-            font-size: 14px;
-            line-height: 1.4;
-            text-shadow: 0 0 4px rgba(0, 200, 255, 0.15);
-        }
+        .info p { color: #c8d0c8; font-size: 14px; line-height: 1.4; text-shadow: 0 0 4px rgba(0,200,255,0.15); }
 
-        /* ===== CALL OF DUTY MINI CABINET ===== */
+        /* ===== CABINET ===== */
         .cod-cabinet {
-            display: none;
-            width: 420px;
-            max-width: 100%;
+            display: none; width: 420px; max-width: 100%;
             background: linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 40%, #0b1218 100%);
-            border-radius: 18px;
-            padding: 28px 26px 22px;
-            box-shadow:
-                0 0 0 2px #ff8c00,
-                0 0 25px rgba(255, 140, 0, 0.55),
-                0 0 60px rgba(0, 200, 255, 0.25),
-                inset 0 0 40px rgba(255, 140, 0, 0.08);
-            position: relative;
-            overflow: hidden;
+            border-radius: 18px; padding: 28px 26px 22px;
+            box-shadow: 0 0 0 2px #ff8c00, 0 0 25px rgba(255,140,0,0.55), 0 0 60px rgba(0,200,255,0.25), inset 0 0 40px rgba(255,140,0,0.08);
+            position: relative; overflow: hidden;
             animation: codFadeIn 0.5s ease;
         }
         .cod-cabinet::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                115deg,
-                transparent 40%,
-                rgba(0, 200, 255, 0.12) 50%,
-                transparent 60%
-            );
-            animation: codSweep 6s linear infinite;
-            pointer-events: none;
+            content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(115deg, transparent 40%, rgba(0,200,255,0.12) 50%, transparent 60%);
+            animation: codSweep 6s linear infinite; pointer-events: none;
         }
         .cod-cabinet::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 18px;
-            border: 1px solid rgba(0, 200, 255, 0.35);
-            pointer-events: none;
+            content: ""; position: absolute; inset: 0; border-radius: 18px;
+            border: 1px solid rgba(0,200,255,0.35); pointer-events: none;
         }
-        .cod-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
+        .cod-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
         .cod-avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
+            width: 64px; height: 64px; border-radius: 50%;
             background: linear-gradient(135deg, #ff8c00, #00c8ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            font-weight: bold;
-            color: #05070a;
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.7);
-            flex-shrink: 0;
-            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; font-weight: bold; color: #05070a;
+            box-shadow: 0 0 18px rgba(255,140,0,0.7); flex-shrink: 0; overflow: hidden;
         }
-        .cod-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .cod-title {
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #00c8ff;
-            text-shadow: 0 0 8px rgba(0, 200, 255, 0.8);
-            margin: 0 0 4px;
-        }
+        .cod-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .cod-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #00c8ff; text-shadow: 0 0 8px rgba(0,200,255,0.8); margin: 0 0 4px; }
         .cod-nick {
-            font-size: 26px;
-            font-weight: bold;
-            margin: 0;
+            font-size: 26px; font-weight: bold; margin: 0;
             background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
-            word-break: break-word;
-            line-height: 1.15;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 6px rgba(255,140,0,0.6));
+            word-break: break-word; line-height: 1.15;
         }
-        .cod-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #ff8c00, #00c8ff, transparent);
-            margin: 14px 0;
-        }
-        .cod-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 9px 0;
-            font-size: 14px;
-        }
-        .cod-row .label {
-            color: #00c8ff;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-size: 11px;
-            opacity: 0.9;
-        }
-        .cod-row .value {
-            color: #fff;
-            font-weight: bold;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
-            word-break: break-all;
-            text-align: right;
-            max-width: 65%;
-        }
+        .cod-divider { height: 1px; background: linear-gradient(90deg, transparent, #ff8c00, #00c8ff, transparent); margin: 14px 0; }
+        .cod-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; font-size: 14px; }
+        .cod-row .label { color: #00c8ff; letter-spacing: 1px; text-transform: uppercase; font-size: 11px; opacity: 0.9; }
+        .cod-row .value { color: #fff; font-weight: bold; text-shadow: 0 0 6px rgba(255,255,255,0.25); word-break: break-all; text-align: right; max-width: 65%; }
         .cod-logout {
-            margin-top: 18px;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            color: #05070a;
+            margin-top: 18px; width: 100%; padding: 12px; border: none; border-radius: 10px;
+            font-size: 15px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;
+            cursor: pointer; color: #05070a;
             background: linear-gradient(90deg, #ff8c00, #00c8ff);
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
+            box-shadow: 0 0 18px rgba(255,140,0,0.55);
             transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
         }
-        .cod-logout:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
+        .cod-logout:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 0 28px rgba(0,200,255,0.7); }
+
+        @keyframes codFadeIn { from { opacity: 0; transform: translateY(15px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes codSweep { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+        .hidden-when-logged { display: none !important; }
+
+        /* ===== ЗАМЕТКИ ===== */
+        .notes-panel {
+            display: none; width: 720px; max-width: 100%;
+            background: linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 40%, #0b1218 100%);
+            border-radius: 18px; padding: 22px 24px;
+            box-shadow: 0 0 0 2px rgba(255,140,0,0.6), 0 0 25px rgba(255,140,0,0.35), inset 0 0 40px rgba(255,140,0,0.06);
+            margin-top: 20px; position: relative;
         }
-        .cod-logout:active {
-            transform: translateY(0);
+        .notes-panel h2 {
+            margin: 0 0 14px; font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
+            color: #00c8ff; text-shadow: 0 0 10px rgba(0,200,255,0.6);
         }
-        @keyframes codFadeIn {
-            from { opacity: 0; transform: translateY(15px) scale(0.97); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
+        .note-add { display: flex; gap: 10px; margin-bottom: 16px; }
+        .note-add input {
+            flex: 1; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid rgba(255,140,0,0.45);
+            background: rgba(10,15,10,0.75); color: #fff; font-size: 14px; outline: none;
         }
-        @keyframes codSweep {
-            from { transform: translateX(-60%) rotate(0deg); }
-            to   { transform: translateX(60%) rotate(0deg); }
+        .note-add input:focus { border-color: #00c8ff; box-shadow: 0 0 12px rgba(0,200,255,0.5); }
+        .note-add button {
+            padding: 0 18px; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+            background: linear-gradient(90deg, #ff8c00, #00c8ff); color: #05070a;
+            box-shadow: 0 0 14px rgba(255,140,0,0.5);
         }
-        .hidden-when-logged {
-            display: none !important;
+        .note-add button:hover { filter: brightness(1.1); }
+
+        .note-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+        .note-list li {
+            background: rgba(26,31,26,0.85);
+            border: 1px solid rgba(0,200,255,0.35);
+            border-left: 4px solid #ff8c00;
+            border-radius: 10px; padding: 12px 14px;
+            display: flex; flex-direction: column; gap: 6px;
+            overflow-wrap: anywhere;
         }
+        .note-list .note-text { color: #e8f0e8; font-size: 15px; }
+        .note-list .note-meta { color: #00c8ff; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.85; }
+        .note-list .note-del {
+            align-self: flex-end; border: none; background: transparent;
+            color: #ff6b6b; cursor: pointer; font-weight: bold; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .note-list .note-del:hover { text-decoration: underline; }
+        .note-empty { color: #9aa39a; font-size: 14px; font-style: italic; }
+
+        /* Админ-панель */
+        .admin-panel { display: none; width: 900px; max-width: 100%; margin-top: 24px; }
+        .admin-panel h2 {
+            margin: 0 0 14px; font-size: 20px; letter-spacing: 3px; text-transform: uppercase;
+            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00c8ff);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255,140,0,0.6));
+        }
+        .admin-panel .note-list li { border-left-color: #00c8ff; }
+        .admin-panel .note-meta { color: #ffd93b; }
     </style>
 </head>
 <body>
 
 <h1>Call of Duty • Легендарные Операции</h1>
 
-    <!-- ===== МИНИ ЛИЧНЫЙ КАБИНЕТ В СТИЛЕ CALL OF DUTY ===== -->
+    <!-- ===== ЛИЧНЫЙ КАБИНЕТ ===== -->
     <div id="cod-cabinet" class="cod-cabinet">
         <div class="cod-header">
             <div class="cod-avatar" id="cod-avatar">C</div>
@@ -379,18 +237,9 @@
             </div>
         </div>
         <div class="cod-divider"></div>
-        <div class="cod-row">
-            <span class="label">Почта</span>
-            <span class="value" id="cod-email">—</span>
-        </div>
-        <div class="cod-row">
-            <span class="label">Способ входа</span>
-            <span class="value" id="cod-provider">—</span>
-        </div>
-        <div class="cod-row">
-            <span class="label">UID</span>
-            <span class="value" id="cod-uid">—</span>
-        </div>
+        <div class="cod-row"><span class="label">Почта</span><span class="value" id="cod-email">—</span></div>
+        <div class="cod-row"><span class="label">Способ входа</span><span class="value" id="cod-provider">—</span></div>
+        <div class="cod-row"><span class="label">UID</span><span class="value" id="cod-uid">—</span></div>
         <div class="cod-divider"></div>
         <button type="button" id="cod-logout" class="cod-logout">Выйти из аккаунта</button>
     </div>
@@ -398,7 +247,6 @@
     <div id="user-profile" class="user-info"></div>
 
     <div id="auth-actions" class="auth-buttons-wrapper">
-        <!-- Форма входа через email и пароль -->
         <form class="email-auth" id="email-auth-form">
             <input type="email" id="email-input" placeholder="Email" autocomplete="email" required>
             <input type="password" id="password-input" placeholder="Пароль (мин. 6 символов)" autocomplete="current-password" minlength="6" required>
@@ -407,52 +255,54 @@
                 <button type="button" id="email-register" class="auth-btn register-btn">Регистрация</button>
             </div>
         </form>
-
         <button type="button" id="google-login" class="auth-btn google-btn">Войти через Google</button>
         <button type="button" id="github-login" class="auth-btn github-btn">Войти через GitHub</button>
+    </div>
+
+    <!-- ===== МОИ ЗАМЕТКИ ===== -->
+    <div id="notes-panel" class="notes-panel">
+        <h2>Мои заметки</h2>
+        <form class="note-add" id="note-add-form">
+            <input type="text" id="note-text" maxlength="300" placeholder="Новая заметка" required>
+            <button type="submit">Добавить</button>
+        </form>
+        <ul class="note-list" id="note-list"></ul>
+        <div class="note-empty" id="note-empty">Пока нет заметок.</div>
+    </div>
+
+    <!-- ===== АДМИН-ПАНЕЛЬ: ВСЕ ЗАМЕТКИ ===== -->
+    <div id="admin-panel" class="admin-panel">
+        <h2>Все заметки пользователей</h2>
+        <ul class="note-list" id="admin-note-list"></ul>
+        <div class="note-empty" id="admin-note-empty">Пока нет заметок от пользователей.</div>
     </div>
 
     <div class="container" id="ops-container">
         <div class="card">
             <img src="images/op_1.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Nightfall</h3>
-                <p>Ночная спецоперация в городских джунглях. Стелс, снайперская поддержка и эвакуация под огнём.</p>
-            </div>
+            <div class="info"><h3>Operation Nightfall</h3><p>Ночная спецоперация в городских джунглях.</p></div>
         </div>
-
         <div class="card">
             <img src="images/op_2.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Desert Storm</h3>
-                <p>Штурмовая миссия в пустыне. Танковая поддержка, дымовые завесы и захват стратегических точек.</p>
-            </div>
+            <div class="info"><h3>Operation Desert Storm</h3><p>Штурмовая миссия в пустыне.</p></div>
         </div>
-
         <div class="card">
             <img src="images/op_3.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Blackout</h3>
-                <p>Глубокая разведка в тёмных водах. Подводные дроны, минирование и перехват вражеских коммуникаций.</p>
-            </div>
+            <div class="info"><h3>Operation Blackout</h3><p>Глубокая разведка в тёмных водах.</p></div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import { 
-            getAuth, 
-            signInWithPopup, 
-            signInWithRedirect,
-            getRedirectResult,
-            GoogleAuthProvider,
-            GithubAuthProvider,
-            signOut, 
-            onAuthStateChanged,
-            linkWithCredential,
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword
+            getAuth, signInWithPopup, signInWithRedirect, getRedirectResult,
+            GoogleAuthProvider, GithubAuthProvider, signOut, onAuthStateChanged,
+            signInWithEmailAndPassword, createUserWithEmailAndPassword
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { 
+            getFirestore, collection, addDoc, deleteDoc, doc,
+            query, orderBy, onSnapshot, serverTimestamp, collectionGroup
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDppXugKlNCW9eywWLJ65plk8k0Zq2wDxA",
@@ -464,18 +314,20 @@
             measurementId: "G-YXTPSXDFVK"
         };
 
-        if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "undefined") {
-            console.error("❌ apiKey не задан в firebaseConfig!");
-        } else {
-            console.log("✅ apiKey загружен, длина:", firebaseConfig.apiKey.length);
-        }
+        // ===== УКАЖИТЕ ЗДЕСЬ EMAIL АДМИНОВ =====
+        const ADMIN_EMAILS = [
+            "your-admin@example.com"
+        ];
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        
+        const db = getFirestore(app);
+
         const googleProvider = new GoogleAuthProvider();
         const githubProvider = new GithubAuthProvider();
+        githubProvider.addScope('user:email');
 
+        // DOM
         const googleLoginBtn = document.getElementById('google-login');
         const githubLoginBtn = document.getElementById('github-login');
         const authActions = document.getElementById('auth-actions');
@@ -495,21 +347,31 @@
         const passwordInput = document.getElementById('password-input');
         const emailRegisterBtn = document.getElementById('email-register');
 
+        const notesPanel = document.getElementById('notes-panel');
+        const noteAddForm = document.getElementById('note-add-form');
+        const noteText = document.getElementById('note-text');
+        const noteList = document.getElementById('note-list');
+        const noteEmpty = document.getElementById('note-empty');
+
+        const adminPanel = document.getElementById('admin-panel');
+        const adminNoteList = document.getElementById('admin-note-list');
+        const adminNoteEmpty = document.getElementById('admin-note-empty');
+
         const ERRORS = {
-            "auth/cancelled-popup-request": "Окно входа было закрыто или запущено второй раз. Нажмите кнопку один раз и дождитесь окна.",
-            "auth/popup-closed-by-user": "Окно входа закрыто до завершения. Попробуйте ещё раз.",
-            "auth/account-exists-with-different-credential": "Этот email уже зарегистрирован через другой способ входа (например, Google). Войдите через него.",
-            "auth/unauthorized-domain": "Домен сайта не добавлен в Firebase: Authentication → Settings → Authorized domains.",
-            "auth/operation-not-allowed": "Этот способ входа не включён в Firebase: Authentication → Sign-in method.",
-            "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет.",
-            "auth/invalid-email": "Введите корректный адрес электронной почты.",
+            "auth/cancelled-popup-request": "Окно входа было закрыто или запущено второй раз.",
+            "auth/popup-closed-by-user": "Окно входа закрыто до завершения.",
+            "auth/account-exists-with-different-credential": "Этот email уже зарегистрирован через другой способ входа.",
+            "auth/unauthorized-domain": "Домен не добавлен в Firebase: Authentication → Settings → Authorized domains.",
+            "auth/operation-not-allowed": "Способ входа не включён в Firebase.",
+            "auth/network-request-failed": "Нет связи с сервером.",
+            "auth/invalid-email": "Введите корректный email.",
             "auth/missing-password": "Введите пароль.",
-            "auth/weak-password": "Пароль слишком простой. Используйте не менее 6 символов.",
-            "auth/email-already-in-use": "Этот email уже зарегистрирован. Попробуйте войти.",
+            "auth/weak-password": "Пароль слишком простой (мин. 6 символов).",
+            "auth/email-already-in-use": "Этот email уже зарегистрирован.",
             "auth/invalid-credential": "Неверная почта или пароль.",
-            "auth/user-not-found": "Аккаунт с такой почтой не найден.",
+            "auth/user-not-found": "Аккаунт не найден.",
             "auth/wrong-password": "Неверный пароль.",
-            "auth/too-many-requests": "Слишком много попыток. Попробуйте немного позже."
+            "auth/too-many-requests": "Слишком много попыток. Попробуйте позже."
         };
         const showError = (e) => alert(ERRORS[e && e.code] || (e && e.message) || String(e));
 
@@ -519,140 +381,166 @@
             document.querySelectorAll('.auth-btn').forEach(b => b.disabled = busy);
         };
 
-        // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ (через submit формы) ---
+        // ===== EMAIL =====
         emailForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (signingIn) return;
-
             const email = emailInput.value.trim();
             const password = passwordInput.value;
-
-            if (!email || !password) {
-                alert("Введите email и пароль");
-                return;
-            }
-
+            if (!email || !password) { alert("Введите email и пароль"); return; }
             setBusy(true);
             try {
                 await signInWithEmailAndPassword(auth, email, password);
-                console.log("✅ Вход успешен");
             } catch (error) {
-                console.log("🔥 error.code =", error.code);
-                console.log("🔥 error.message =", error.message);
                 showError(error);
             } finally {
                 setBusy(false);
             }
         });
 
-        // --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
         emailRegisterBtn.addEventListener('click', async () => {
             if (signingIn) return;
-
             const email = emailInput.value.trim();
             const password = passwordInput.value;
-
-            if (!email || !password) {
-                alert("Введите email и пароль");
-                return;
-            }
-            if (password.length < 6) {
-                alert("Пароль должен быть не менее 6 символов");
-                return;
-            }
-
+            if (!email || !password) { alert("Введите email и пароль"); return; }
+            if (password.length < 6) { alert("Пароль должен быть не менее 6 символов"); return; }
             setBusy(true);
             try {
                 await createUserWithEmailAndPassword(auth, email, password);
-                alert("Регистрация успешна! Вы вошли в аккаунт.");
+                alert("Регистрация успешна!");
             } catch (error) {
-                console.log("🔥 error.code =", error.code);
-                console.log("🔥 error.message =", error.message);
                 showError(error);
             } finally {
                 setBusy(false);
             }
         });
 
-        // --- ВХОД ЧЕРЕЗ GOOGLE ---
+        // ===== GOOGLE =====
         googleLoginBtn.addEventListener('click', async () => {
             if (signingIn) return;
             setBusy(true);
             try {
                 await signInWithPopup(auth, googleProvider);
             } catch (err) {
-                console.log("🔥 Google error.code =", err.code);
                 if (err.code === "auth/popup-blocked") {
                     try { await signInWithRedirect(auth, googleProvider); return; }
                     catch (e2) { showError(e2); }
-                } else {
-                    showError(err);
-                }
+                } else showError(err);
             } finally {
                 setBusy(false);
             }
         });
 
-      // --- ВХОД ЧЕРЕЗ GITHUB ---
-githubLoginBtn.addEventListener('click', async () => {
-    if (signingIn) return;
-    setBusy(true);
-    try {
-        await signInWithPopup(auth, githubProvider);
-    } catch (err) {
-        console.log("🔥 GitHub error.code =", err.code);
-        if (err.code === "auth/popup-blocked") {
-            try { await signInWithRedirect(auth, githubProvider); return; }
-            catch (e2) { showError(e2); }
-        } else {
-            showError(err);
-        }
-    } finally {
-        setBusy(false);
-    }
-});
+        // ===== GITHUB =====
+        githubLoginBtn.addEventListener('click', async () => {
+            if (signingIn) return;
+            setBusy(true);
+            try {
+                await signInWithPopup(auth, githubProvider);
+            } catch (err) {
+                if (err.code === "auth/popup-blocked") {
+                    try { await signInWithRedirect(auth, githubProvider); return; }
+                    catch (e2) { showError(e2); }
+                } else showError(err);
+            } finally {
+                setBusy(false);
+            }
+        });
 
-        // --- ОБРАБОТКА РЕЗУЛЬТАТА ПОСЛЕ ПЕРЕНАПРАВЛЕНИЯ (GOOGLE И GITHUB) ---
-        getRedirectResult(auth).then(async (result) => {
-            if (!result) return;
+        getRedirectResult(auth).catch((error) => {
+            if (error.code !== 'auth/popup-closed-by-user') showError(error);
+        });
 
-            const providerId = result.providerId || result.user?.providerData?.[0]?.providerId;
-            console.log("✅ Вернулись с редиректа, провайдер:", providerId);
+        // ===== ВЫХОД =====
+        codLogoutBtn.addEventListener('click', () => signOut(auth));
 
-            const pendingToken = sessionStorage.getItem('pendingGithubToken');
+        // ===== ЗАМЕТКИ ПОЛЬЗОВАТЕЛЯ =====
+        let unsubMyNotes = null;
+        let unsubAdminNotes = null;
 
-            // Сценарий: вошли через Google после попытки привязать GitHub
-            if (pendingToken && providerId === 'google.com') {
-                try {
-                    const pendingCred = GithubAuthProvider.credential(pendingToken);
-                    await linkWithCredential(result.user, pendingCred);
-                    alert("Успешно! Аккаунты связаны. Теперь вы можете входить через GitHub или Google.");
-                } catch (linkError) {
-                    console.log("🔥 link error.code =", linkError.code);
-                    alert("Не удалось связать аккаунты: " + linkError.message);
-                } finally {
-                    sessionStorage.removeItem('pendingGithubToken');
-                    sessionStorage.removeItem('pendingGithubEmail');
+        function renderNoteList(listEl, emptyEl, items, canDelete) {
+            listEl.innerHTML = '';
+            items.forEach(n => {
+                const li = document.createElement('li');
+                const text = document.createElement('div');
+                text.className = 'note-text';
+                text.textContent = n.text;
+                const meta = document.createElement('div');
+                meta.className = 'note-meta';
+                meta.textContent = `${n.author || 'Без имени'} • ${n.email || ''} • ${n.date || ''}`;
+                li.append(text, meta);
+                if (canDelete) {
+                    const del = document.createElement('button');
+                    del.className = 'note-del';
+                    del.textContent = 'Удалить';
+                    del.addEventListener('click', () => deleteDoc(doc(db, 'users', n.uid, 'notes', n.id)));
+                    li.append(del);
                 }
-            }
-        }).catch((error) => {
-            console.error("Ошибка при возврате с редиректа:", error);
-            if (error.code !== 'auth/popup-closed-by-user') {
-                showError(error);
-            }
+                listEl.append(li);
+            });
+            emptyEl.style.display = items.length ? 'none' : 'block';
+        }
+
+        function watchMyNotes(uid) {
+            if (unsubMyNotes) { unsubMyNotes(); unsubMyNotes = null; }
+            if (!uid) { noteList.innerHTML = ''; noteEmpty.style.display = 'block'; return; }
+            const q = query(collection(db, 'users', uid, 'notes'), orderBy('createdAt', 'desc'));
+            unsubMyNotes = onSnapshot(q, snap => {
+                const items = snap.docs.map(d => ({
+                    id: d.id,
+                    text: d.data().text,
+                    author: d.data().authorName || 'Без имени',
+                    email: d.data().authorEmail || '',
+                    date: d.data().createdAt?.toDate().toLocaleString() || '',
+                    uid
+                }));
+                renderNoteList(noteList, noteEmpty, items, true);
+            }, e => console.error(e));
+        }
+
+        noteAddForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = auth.currentUser;
+            if (!user) return;
+            const text = noteText.value.trim();
+            if (!text) return;
+            noteText.value = '';
+            try {
+                await addDoc(collection(db, 'users', user.uid, 'notes'), {
+                    text,
+                    authorName: user.displayName || user.email?.split('@')[0] || 'Без имени',
+                    authorEmail: user.email || '',
+                    createdAt: serverTimestamp()
+                });
+            } catch (err) { alert(err.message); }
         });
 
-        // --- ВЫХОД ---
-        codLogoutBtn.addEventListener('click', () => {
-            signOut(auth).catch((err) => console.error("Ошибка при выходе:", err));
-        });
+        // ===== АДМИН: ВСЕ ЗАМЕТКИ =====
+        function watchAllNotes() {
+            if (unsubAdminNotes) { unsubAdminNotes(); unsubAdminNotes = null; }
+            const q = query(collectionGroup(db, 'notes'), orderBy('createdAt', 'desc'));
+            unsubAdminNotes = onSnapshot(q, snap => {
+                const items = snap.docs.map(d => {
+                    const uid = d.ref.parent.parent.id;
+                    return {
+                        id: d.id,
+                        uid,
+                        text: d.data().text,
+                        author: d.data().authorName || 'Без имени',
+                        email: d.data().authorEmail || '',
+                        date: d.data().createdAt?.toDate().toLocaleString() || ''
+                    };
+                });
+                renderNoteList(adminNoteList, adminNoteEmpty, items, true);
+            }, e => console.error('admin notes:', e));
+        }
 
-        // --- ОТОБРАЖЕНИЕ КАБИНЕТА / ФОРМЫ ВХОДА ---
+        // ===== ОТОБРАЖЕНИЕ =====
         function getProviderName(user) {
-            const providerId = user.providerData[0]?.providerId;
-            if (providerId === 'google.com') return 'Google';
-            if (providerId === 'github.com') return 'GitHub';
-            if (providerId === 'password') return 'Email / Пароль';
+            const pid = user.providerData[0]?.providerId;
+            if (pid === 'google.com') return 'Google';
+            if (pid === 'github.com') return 'GitHub';
+            if (pid === 'password') return 'Email / Пароль';
             return 'Неизвестно';
         }
 
@@ -661,8 +549,8 @@ githubLoginBtn.addEventListener('click', async () => {
                 authActions.style.display = "none";
                 opsContainer.classList.add('hidden-when-logged');
                 userProfile.textContent = "";
-
                 codCabinet.style.display = "block";
+                notesPanel.style.display = "block";
 
                 const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
                 codNick.textContent = nick;
@@ -675,12 +563,27 @@ githubLoginBtn.addEventListener('click', async () => {
                 } else {
                     codAvatar.textContent = nick.charAt(0).toUpperCase();
                 }
+
+                watchMyNotes(user.uid);
+
+                // Админ-панель
+                const isAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+                if (isAdmin) {
+                    adminPanel.style.display = 'block';
+                    watchAllNotes();
+                } else {
+                    adminPanel.style.display = 'none';
+                    if (unsubAdminNotes) { unsubAdminNotes(); unsubAdminNotes = null; }
+                }
             } else {
                 authActions.style.display = "flex";
                 opsContainer.classList.remove('hidden-when-logged');
                 userProfile.textContent = "";
-
                 codCabinet.style.display = "none";
+                notesPanel.style.display = "none";
+                adminPanel.style.display = "none";
+                watchMyNotes(null);
+                if (unsubAdminNotes) { unsubAdminNotes(); unsubAdminNotes = null; }
             }
         });
     </script>
