@@ -120,11 +120,188 @@
             font-size: 14px;
             line-height: 1.4;
         }
+
+        /* ===== GTA VICE CITY MINI CABINET ===== */
+        .vice-cabinet {
+            display: none;
+            width: 420px;
+            max-width: 100%;
+            background: linear-gradient(160deg, #1a0b2e 0%, #2a0a3a 40%, #0b1a2e 100%);
+            border-radius: 18px;
+            padding: 28px 26px 22px;
+            box-shadow:
+                0 0 0 2px #ff2fb4,
+                0 0 25px rgba(255, 47, 180, 0.55),
+                0 0 60px rgba(0, 255, 204, 0.25),
+                inset 0 0 40px rgba(255, 47, 180, 0.08);
+            position: relative;
+            overflow: hidden;
+            animation: viceFadeIn 0.5s ease;
+        }
+        .vice-cabinet::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 40%,
+                rgba(0, 255, 204, 0.12) 50%,
+                transparent 60%
+            );
+            animation: viceSweep 6s linear infinite;
+            pointer-events: none;
+        }
+        .vice-cabinet::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 255, 204, 0.35);
+            pointer-events: none;
+        }
+        .vice-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .vice-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff2fb4, #00ffcc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #0f1015;
+            box-shadow: 0 0 18px rgba(255, 47, 180, 0.7);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .vice-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vice-title {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+            margin: 0 0 4px;
+        }
+        .vice-nick {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0;
+            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 6px rgba(255, 47, 180, 0.6));
+            word-break: break-word;
+            line-height: 1.15;
+        }
+        .vice-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff2fb4, #00ffcc, transparent);
+            margin: 14px 0;
+        }
+        .vice-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            font-size: 14px;
+        }
+        .vice-row .label {
+            color: #00ffcc;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 11px;
+            opacity: 0.9;
+        }
+        .vice-row .value {
+            color: #fff;
+            font-weight: bold;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+            word-break: break-all;
+            text-align: right;
+            max-width: 65%;
+        }
+        .vice-logout {
+            margin-top: 18px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: #0f1015;
+            background: linear-gradient(90deg, #ff2fb4, #00ffcc);
+            box-shadow: 0 0 18px rgba(255, 47, 180, 0.55);
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+        }
+        .vice-logout:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 0 28px rgba(0, 255, 204, 0.7);
+        }
+        .vice-logout:active {
+            transform: translateY(0);
+        }
+        @keyframes viceFadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes viceSweep {
+            from { transform: translateX(-60%) rotate(0deg); }
+            to   { transform: translateX(60%) rotate(0deg); }
+        }
+        /* Скрытие контента, когда открыт кабинет */
+        .hidden-when-logged {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
 
 <h1>Легендарные Мощные Машины</h1>
+
+    <!-- ===== МИНИ ЛИЧНЫЙ КАБИНЕТ В СТИЛЕ GTA VICE CITY ===== -->
+    <div id="vice-cabinet" class="vice-cabinet">
+        <div class="vice-header">
+            <div class="vice-avatar" id="vice-avatar">V</div>
+            <div>
+                <p class="vice-title">Личный кабинет • Vice City</p>
+                <h2 class="vice-nick" id="vice-nick">Гость</h2>
+            </div>
+        </div>
+        <div class="vice-divider"></div>
+        <div class="vice-row">
+            <span class="label">Почта</span>
+            <span class="value" id="vice-email">—</span>
+        </div>
+        <div class="vice-row">
+            <span class="label">Способ входа</span>
+            <span class="value" id="vice-provider">—</span>
+        </div>
+        <div class="vice-row">
+            <span class="label">UID</span>
+            <span class="value" id="vice-uid">—</span>
+        </div>
+        <div class="vice-divider"></div>
+        <button type="button" id="vice-logout" class="vice-logout">Выйти из аккаунта</button>
+    </div>
 
     <div id="user-profile" class="user-info"></div>
 
@@ -142,10 +319,9 @@
         <button type="button" id="google-login" class="auth-btn google-btn">Войти через Google</button>
         <button type="button" id="github-login" class="auth-btn github-btn">Войти через GitHub</button>
     </div>
-    <button type="button" id="logout-btn" class="auth-btn logout-btn" style="display: none;">Выйти</button>
 
-    <div class="container">
-<div class="card">
+    <div class="container" id="cars-container">
+        <div class="card">
             <img src="images/car_1.jpg" alt="image" width="600" height="375"> 
             <div class="info">
                 <h3>Neon GT</h3>
@@ -204,11 +380,20 @@
 
         const googleLoginBtn = document.getElementById('google-login');
         const githubLoginBtn = document.getElementById('github-login');
-        const logoutBtn = document.getElementById('logout-btn');
         const authActions = document.getElementById('auth-actions');
         const userProfile = document.getElementById('user-profile');
+        const carsContainer = document.getElementById('cars-container');
 
-        // --- НОВОЕ: элементы для входа через email/пароль ---
+        // Элементы кабинета Vice City
+        const viceCabinet = document.getElementById('vice-cabinet');
+        const viceNick = document.getElementById('vice-nick');
+        const viceEmail = document.getElementById('vice-email');
+        const viceProvider = document.getElementById('vice-provider');
+        const viceUid = document.getElementById('vice-uid');
+        const viceAvatar = document.getElementById('vice-avatar');
+        const viceLogoutBtn = document.getElementById('vice-logout');
+
+        // Элементы email/пароль
         const emailInput = document.getElementById('email-input');
         const passwordInput = document.getElementById('password-input');
         const emailLoginBtn = document.getElementById('email-login');
@@ -226,7 +411,6 @@
 
             try {
                 await signInWithEmailAndPassword(auth, email, password);
-                // onAuthStateChanged сам обновит интерфейс
             } catch (error) {
                 alert("Ошибка входа: " + error.message);
             }
@@ -304,20 +488,51 @@
             console.error("Ошибка при возврате с редиректа:", error);
         });
 
-        // --- ВЫХОД И ОТОБРАЖЕНИЕ ПРОФИЛЯ ---
-        logoutBtn.addEventListener('click', () => {
+        // --- ВЫХОД ---
+        viceLogoutBtn.addEventListener('click', () => {
             signOut(auth).catch((err) => console.error("Ошибка при выходе:", err));
         });
 
+        // --- ОТОБРАЖЕНИЕ КАБИНЕТА / ФОРМЫ ВХОДА ---
+        function getProviderName(user) {
+            const providerId = user.providerData[0]?.providerId;
+            if (providerId === 'google.com') return 'Google';
+            if (providerId === 'github.com') return 'GitHub';
+            if (providerId === 'password') return 'Email / Пароль';
+            return 'Неизвестно';
+        }
+
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                userProfile.textContent = `Привет, ${user.displayName || user.email}!`;
+                // Скрываем форму входа и карточки машин
                 authActions.style.display = "none";
-                logoutBtn.style.display = "block";
-            } else {
+                carsContainer.classList.add('hidden-when-logged');
                 userProfile.textContent = "";
+
+                // Показываем кабинет Vice City
+                viceCabinet.style.display = "block";
+
+                // Заполняем данные
+                const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
+                viceNick.textContent = nick;
+                viceEmail.textContent = user.email || '—';
+                viceProvider.textContent = getProviderName(user);
+                viceUid.textContent = user.uid;
+
+                // Аватар: фото если есть, иначе первая буква ника
+                if (user.photoURL) {
+                    viceAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
+                } else {
+                    viceAvatar.textContent = nick.charAt(0).toUpperCase();
+                }
+            } else {
+                // Показываем форму входа и карточки машин
                 authActions.style.display = "flex";
-                logoutBtn.style.display = "none";
+                carsContainer.classList.remove('hidden-when-logged');
+                userProfile.textContent = "";
+
+                // Скрываем кабинет
+                viceCabinet.style.display = "none";
             }
         });
     </script>
