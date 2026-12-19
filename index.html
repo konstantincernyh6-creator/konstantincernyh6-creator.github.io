@@ -593,19 +593,24 @@
             }
         });
 
-        // --- ВХОД ЧЕРЕЗ GITHUB (ЧЕРЕЗ ПЕРЕНАПРАВЛЕНИЕ) ---
-        githubLoginBtn.addEventListener('click', async () => {
-            if (signingIn) return;
-            setBusy(true);
-            try {
-                await signInWithRedirect(auth, githubProvider);
-            } catch (error) {
-                console.log("🔥 GitHub redirect error.code =", error.code);
-                showError(error);
-            } finally {
-                setBusy(false);
-            }
-        });
+      // --- ВХОД ЧЕРЕЗ GITHUB ---
+githubLoginBtn.addEventListener('click', async () => {
+    if (signingIn) return;
+    setBusy(true);
+    try {
+        await signInWithPopup(auth, githubProvider);
+    } catch (err) {
+        console.log("🔥 GitHub error.code =", err.code);
+        if (err.code === "auth/popup-blocked") {
+            try { await signInWithRedirect(auth, githubProvider); return; }
+            catch (e2) { showError(e2); }
+        } else {
+            showError(err);
+        }
+    } finally {
+        setBusy(false);
+    }
+});
 
         // --- ОБРАБОТКА РЕЗУЛЬТАТА ПОСЛЕ ПЕРЕНАПРАВЛЕНИЯ (GOOGLE И GITHUB) ---
         getRedirectResult(auth).then(async (result) => {
