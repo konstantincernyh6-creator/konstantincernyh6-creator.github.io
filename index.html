@@ -1,668 +1,239 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Call of Duty — Легендарные Операции</title>
-    <style>
-        /* ===== CALL OF DUTY STYLE ДЛЯ ВСЕЙ СТРАНИЦЫ ===== */
-        body {
-            margin: 0;
-            background:
-                radial-gradient(circle at 15% 10%, rgba(255, 140, 0, 0.22), transparent 45%),
-                radial-gradient(circle at 85% 90%, rgba(0, 200, 255, 0.18), transparent 50%),
-                linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 35%, #0b1218 70%, #05070a 100%);
-            background-attachment: fixed;
-            color: #e8f0e8;
-            font-family: 'Arial', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 40px 20px;
-            position: relative;
-            overflow-x: hidden;
-        }
-        body::before {
-            content: "";
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                115deg,
-                transparent 42%,
-                rgba(255, 140, 0, 0.06) 50%,
-                transparent 58%
-            );
-            animation: codSweep 9s linear infinite;
-            pointer-events: none;
-            z-index: 0;
-        }
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 140, 0, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 200, 255, 0.04) 1px, transparent 1px);
-            background-size: 60px 60px;
-            pointer-events: none;
-            z-index: 0;
-            mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
-        }
-        body > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        h1 {
-            font-size: 42px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 30px;
-            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 12px rgba(255, 140, 0, 0.7))
-                    drop-shadow(0 0 25px rgba(0, 200, 255, 0.35));
-            text-align: center;
-        }
-
-        .auth-btn {
-            background: linear-gradient(90deg, #ff8c00, #00c8ff);
-            color: #05070a;
-            border: none;
-            padding: 12px 22px;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-bottom: 25px;
-            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
-        }
-        .auth-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
-        }
-        .auth-btn:active {
-            transform: translateY(0);
-        }
-        .google-btn {
-            background: linear-gradient(90deg, #ff8c00, #ff6bd6);
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.6);
-        }
-        .github-btn {
-            background: linear-gradient(90deg, #00c8ff, #00b3a0);
-            box-shadow: 0 0 18px rgba(0, 200, 255, 0.55);
-        }
-        .register-btn {
-            background: linear-gradient(90deg, #ffd93b, #ff9a3b);
-            box-shadow: 0 0 18px rgba(255, 217, 59, 0.55);
-        }
-
-        .user-info {
-            margin-bottom: 20px;
-            font-size: 16px;
-            color: #00c8ff;
-            text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
-        }
-
-        .email-auth {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 20px;
-            width: 280px;
-        }
-        .email-auth input {
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 140, 0, 0.45);
-            background: rgba(10, 15, 10, 0.75);
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            box-shadow: inset 0 0 12px rgba(255, 140, 0, 0.15);
-        }
-        .email-auth input::placeholder {
-            color: rgba(255, 255, 255, 0.5);
-        }
-        .email-auth input:focus {
-            border-color: #00c8ff;
-            box-shadow: 0 0 14px rgba(0, 200, 255, 0.55), inset 0 0 12px rgba(0, 200, 255, 0.15);
-        }
-        .email-auth-buttons {
-            display: flex;
-            gap: 10px;
-        }
-        .email-auth-buttons .auth-btn {
-            flex: 1;
-            margin-bottom: 0;
-        }
-
-        .container {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 1000px;
-        }
-        .card {
-            background: linear-gradient(160deg, rgba(26, 31, 26, 0.9) 0%, rgba(11, 18, 24, 0.9) 100%);
-            border: 1px solid rgba(255, 140, 0, 0.5);
-            border-radius: 16px;
-            width: 280px;
-            overflow: hidden;
-            transition: 0.3s;
-            box-shadow:
-                0 5px 20px rgba(0, 0, 0, 0.6),
-                0 0 18px rgba(255, 140, 0, 0.25);
-            position: relative;
-        }
-        .card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            border: 1px solid rgba(0, 200, 255, 0.25);
-            pointer-events: none;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #00c8ff;
-            box-shadow:
-                0 0 25px rgba(0, 200, 255, 0.55),
-                0 0 45px rgba(255, 140, 0, 0.45);
-        }
-        .card img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            filter: saturate(1.1) contrast(1.05) brightness(0.95);
-        }
-        .info {
-            padding: 15px;
-        }
-        .info h3 {
-            margin: 0 0 10px;
-            font-size: 20px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
-        }
-        .info p {
-            color: #c8d0c8;
-            font-size: 14px;
-            line-height: 1.4;
-            text-shadow: 0 0 4px rgba(0, 200, 255, 0.15);
-        }
-
-        /* ===== CALL OF DUTY MINI CABINET ===== */
-        .cod-cabinet {
-            display: none;
-            width: 420px;
-            max-width: 100%;
-            background: linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 40%, #0b1218 100%);
-            border-radius: 18px;
-            padding: 28px 26px 22px;
-            box-shadow:
-                0 0 0 2px #ff8c00,
-                0 0 25px rgba(255, 140, 0, 0.55),
-                0 0 60px rgba(0, 200, 255, 0.25),
-                inset 0 0 40px rgba(255, 140, 0, 0.08);
-            position: relative;
-            overflow: hidden;
-            animation: codFadeIn 0.5s ease;
-        }
-        .cod-cabinet::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(
-                115deg,
-                transparent 40%,
-                rgba(0, 200, 255, 0.12) 50%,
-                transparent 60%
-            );
-            animation: codSweep 6s linear infinite;
-            pointer-events: none;
-        }
-        .cod-cabinet::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 18px;
-            border: 1px solid rgba(0, 200, 255, 0.35);
-            pointer-events: none;
-        }
-        .cod-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-        .cod-avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff8c00, #00c8ff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            font-weight: bold;
-            color: #05070a;
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.7);
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .cod-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .cod-title {
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #00c8ff;
-            text-shadow: 0 0 8px rgba(0, 200, 255, 0.8);
-            margin: 0 0 4px;
-        }
-        .cod-nick {
-            font-size: 26px;
-            font-weight: bold;
-            margin: 0;
-            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
-            word-break: break-word;
-            line-height: 1.15;
-        }
-        .cod-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #ff8c00, #00c8ff, transparent);
-            margin: 14px 0;
-        }
-        .cod-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 9px 0;
-            font-size: 14px;
-        }
-        .cod-row .label {
-            color: #00c8ff;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-size: 11px;
-            opacity: 0.9;
-        }
-        .cod-row .value {
-            color: #fff;
-            font-weight: bold;
-            text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
-            word-break: break-all;
-            text-align: right;
-            max-width: 65%;
-        }
-        .cod-logout {
-            margin-top: 18px;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            color: #05070a;
-            background: linear-gradient(90deg, #ff8c00, #00c8ff);
-            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
-            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-        }
-        .cod-logout:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
-        }
-        .cod-logout:active {
-            transform: translateY(0);
-        }
-        @keyframes codFadeIn {
-            from { opacity: 0; transform: translateY(15px) scale(0.97); }
-            to   { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes codSweep {
-            from { transform: translateX(-60%) rotate(0deg); }
-            to   { transform: translateX(60%) rotate(0deg); }
-        }
-        .hidden-when-logged {
-            display: none !important;
-        }
-    </style>
-</head>
-<body>
-
-<h1>Call of Duty • Легендарные Операции</h1>
-
-    <!-- ===== МИНИ ЛИЧНЫЙ КАБИНЕТ В СТИЛЕ CALL OF DUTY ===== -->
-    <div id="cod-cabinet" class="cod-cabinet">
-        <div class="cod-header">
-            <div class="cod-avatar" id="cod-avatar">C</div>
-            <div>
-                <p class="cod-title">Личный кабинет • Call of Duty</p>
-                <h2 class="cod-nick" id="cod-nick">Гость</h2>
-            </div>
+<div id="auth-actions" class="auth-buttons-wrapper">
+    <!-- Форма входа через email и пароль -->
+    <form class="email-auth" id="email-auth-form">
+        <input type="email" id="email-input" placeholder="Email" autocomplete="email" required>
+        <input type="password" id="password-input" placeholder="Пароль (мин. 6 символов)" autocomplete="current-password" minlength="6" required>
+        <div class="email-auth-buttons">
+            <button type="submit" id="email-login" class="auth-btn">Войти</button>
+            <button type="button" id="email-register" class="auth-btn register-btn">Регистрация</button>
         </div>
-        <div class="cod-divider"></div>
-        <div class="cod-row">
-            <span class="label">Почта</span>
-            <span class="value" id="cod-email">—</span>
-        </div>
-        <div class="cod-row">
-            <span class="label">Способ входа</span>
-            <span class="value" id="cod-provider">—</span>
-        </div>
-        <div class="cod-row">
-            <span class="label">UID</span>
-            <span class="value" id="cod-uid">—</span>
-        </div>
-        <div class="cod-divider"></div>
-        <button type="button" id="cod-logout" class="cod-logout">Выйти из аккаунта</button>
-    </div>
+    </form>
 
-    <div id="user-profile" class="user-info"></div>
+    <button type="button" id="google-login" class="auth-btn google-btn">Войти через Google</button>
+    <button type="button" id="github-login" class="auth-btn github-btn">Войти через GitHub</button>
+</div>
 
-    <div id="auth-actions" class="auth-buttons-wrapper">
-        <!-- Форма входа через email и пароль -->
-        <div class="email-auth" id="email-auth-form">
-            <input type="email" id="email-input" placeholder="Email" autocomplete="email">
-            <input type="password" id="password-input" placeholder="Пароль" autocomplete="current-password">
-            <div class="email-auth-buttons">
-                <button type="button" id="email-login" class="auth-btn">Войти</button>
-                <button type="button" id="email-register" class="auth-btn register-btn">Регистрация</button>
-            </div>
-        </div>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { 
+        getAuth, 
+        signInWithPopup, 
+        signInWithRedirect,
+        getRedirectResult,
+        GoogleAuthProvider,
+        GithubAuthProvider,
+        signOut, 
+        onAuthStateChanged,
+        linkWithCredential,
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-        <button type="button" id="google-login" class="auth-btn google-btn">Войти через Google</button>
-        <button type="button" id="github-login" class="auth-btn github-btn">Войти через GitHub</button>
-    </div>
+    const firebaseConfig = {
+        apiKey: "AIzaSyDppXugKlNCW9eywWLJ65plk8k0Zq2wDxA",
+        authDomain: "kode-1-76934.firebaseapp.com",
+        projectId: "kode-1-76934",
+        storageBucket: "kode-1-76934.firebasestorage.app",
+        messagingSenderId: "872202056385",
+        appId: "1:872202056385:web:41d61eae1ac1db24099a40",
+        measurementId: "G-YXTPSXDFVK"
+    };
 
-    <div class="container" id="ops-container">
-        <div class="card">
-            <img src="images/op_1.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Nightfall</h3>
-                <p>Ночная спецоперация в городских джунглях. Стелс, снайперская поддержка и эвакуация под огнём.</p>
-            </div>
-        </div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
 
-        <div class="card">
-            <img src="images/op_2.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Desert Storm</h3>
-                <p>Штурмовая миссия в пустыне. Танковая поддержка, дымовые завесы и захват стратегических точек.</p>
-            </div>
-        </div>
+    const googleLoginBtn = document.getElementById('google-login');
+    const githubLoginBtn = document.getElementById('github-login');
+    const authActions = document.getElementById('auth-actions');
+    const userProfile = document.getElementById('user-profile');
+    const opsContainer = document.getElementById('ops-container');
 
-        <div class="card">
-            <img src="images/op_3.jpg" alt="Operation" width="600" height="375">
-            <div class="info">
-                <h3>Operation Blackout</h3>
-                <p>Глубокая разведка в тёмных водах. Подводные дроны, минирование и перехват вражеских коммуникаций.</p>
-            </div>
-        </div>
-    </div>
+    const codCabinet = document.getElementById('cod-cabinet');
+    const codNick = document.getElementById('cod-nick');
+    const codEmail = document.getElementById('cod-email');
+    const codProvider = document.getElementById('cod-provider');
+    const codUid = document.getElementById('cod-uid');
+    const codAvatar = document.getElementById('cod-avatar');
+    const codLogoutBtn = document.getElementById('cod-logout');
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { 
-            getAuth, 
-            signInWithPopup, 
-            signInWithRedirect,
-            getRedirectResult,
-            GoogleAuthProvider,
-            GithubAuthProvider,
-            signOut, 
-            onAuthStateChanged,
-            linkWithCredential,
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword
-        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    const emailForm = document.getElementById('email-auth-form');
+    const emailInput = document.getElementById('email-input');
+    const passwordInput = document.getElementById('password-input');
+    const emailRegisterBtn = document.getElementById('email-register');
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDppXugKlNCW9eywWLJ65plk8k0Zq2wDxA",
-            authDomain: "kode-1-76934.firebaseapp.com",
-            projectId: "kode-1-76934",
-            storageBucket: "kode-1-76934.firebasestorage.app",
-            messagingSenderId: "872202056385",
-            appId: "1:872202056385:web:41d61eae1ac1db24099a40",
-            measurementId: "G-YXTPSXDFVK"
-        };
+    const ERRORS = {
+        "auth/cancelled-popup-request": "Окно входа было закрыто или запущено второй раз. Нажмите кнопку один раз и дождитесь окна.",
+        "auth/popup-closed-by-user": "Окно входа закрыто до завершения. Попробуйте ещё раз.",
+        "auth/account-exists-with-different-credential": "Этот email уже зарегистрирован через другой способ входа (например, Google). Войдите через него.",
+        "auth/unauthorized-domain": "Домен сайта не добавлен в Firebase: Authentication → Settings → Authorized domains.",
+        "auth/operation-not-allowed": "Этот способ входа не включён в Firebase: Authentication → Sign-in method.",
+        "auth/network-request-failed": "Нет связи с сервером. Проверьте интернет.",
+        "auth/invalid-email": "Введите корректный адрес электронной почты.",
+        "auth/missing-password": "Введите пароль.",
+        "auth/weak-password": "Пароль слишком простой. Используйте не менее 6 символов.",
+        "auth/email-already-in-use": "Этот email уже зарегистрирован. Попробуйте войти.",
+        "auth/invalid-credential": "Неверная почта или пароль.",
+        "auth/user-not-found": "Аккаунт с такой почтой не найден.",
+        "auth/wrong-password": "Неверный пароль.",
+        "auth/too-many-requests": "Слишком много попыток. Попробуйте немного позже."
+    };
+    const showError = (e) => alert(ERRORS[e && e.code] || (e && e.message) || String(e));
 
-        if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "undefined") {
-            console.error("❌ apiKey не задан в firebaseConfig!");
-        } else {
-            console.log("✅ apiKey загружен, длина:", firebaseConfig.apiKey.length);
+    let signingIn = false;
+    const setBusy = (busy) => {
+        signingIn = busy;
+        document.querySelectorAll('.auth-btn').forEach(b => b.disabled = busy);
+    };
+
+    // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ (через submit формы) ---
+    emailForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (signingIn) return;
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+            alert("Введите email и пароль");
+            return;
         }
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        
-        const googleProvider = new GoogleAuthProvider();
-        const githubProvider = new GithubAuthProvider();
+        setBusy(true);
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            console.log("✅ Вход успешен");
+        } catch (error) {
+            console.log("🔥 error.code =", error.code);
+            console.log("🔥 error.message =", error.message);
+            showError(error);
+        } finally {
+            setBusy(false);
+        }
+    });
 
-        const googleLoginBtn = document.getElementById('google-login');
-        const githubLoginBtn = document.getElementById('github-login');
-        const authActions = document.getElementById('auth-actions');
-        const userProfile = document.getElementById('user-profile');
-        const opsContainer = document.getElementById('ops-container');
+    // --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
+    emailRegisterBtn.addEventListener('click', async () => {
+        if (signingIn) return;
 
-        const codCabinet = document.getElementById('cod-cabinet');
-        const codNick = document.getElementById('cod-nick');
-        const codEmail = document.getElementById('cod-email');
-        const codProvider = document.getElementById('cod-provider');
-        const codUid = document.getElementById('cod-uid');
-        const codAvatar = document.getElementById('cod-avatar');
-        const codLogoutBtn = document.getElementById('cod-logout');
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
 
-        const emailInput = document.getElementById('email-input');
-        const passwordInput = document.getElementById('password-input');
-        const emailLoginBtn = document.getElementById('email-login');
-        const emailRegisterBtn = document.getElementById('email-register');
-
-        // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
-        emailLoginBtn.addEventListener('click', async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-
-            console.log(">>> ВХОД: email =", email, "| длина пароля =", password.length);
-
-            if (!email || !password) {
-                alert("Введите email и пароль");
-                return;
-            }
-            if (!email.includes('@')) {
-                alert("Некорректный email (нет @)");
-                return;
-            }
-            if (password.length < 6) {
-                alert("Пароль должен быть не менее 6 символов");
-                return;
-            }
-
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-                console.log("✅ Вход успешен");
-            } catch (error) {
-                console.log("🔥 error.code =", error.code);
-                console.log("🔥 error.message =", error.message);
-
-                if (error.code === 'auth/invalid-credential' ||
-                    error.code === 'auth/wrong-password' ||
-                    error.code === 'auth/user-not-found') {
-                    alert("Неверный email или пароль.\nЕсли аккаунта ещё нет — нажмите «Регистрация».");
-                } else if (error.code === 'auth/invalid-email') {
-                    alert("Некорректный формат email.");
-                } else if (error.code === 'auth/operation-not-allowed') {
-                    alert("Вход через Email/Password не включён.\nВключите его в Firebase Console → Authentication → Sign-in method.");
-                } else if (error.code === 'auth/too-many-requests') {
-                    alert("Слишком много попыток входа. Попробуйте позже.");
-                } else {
-                    alert("Ошибка входа: " + (error.code || error.message));
-                }
-            }
-        });
-
-        // --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
-        emailRegisterBtn.addEventListener('click', async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
-
-            console.log(">>> РЕГИСТРАЦИЯ: email =", email, "| длина пароля =", password.length);
-
-            if (!email || !password) {
-                alert("Введите email и пароль");
-                return;
-            }
-            if (!email.includes('@')) {
-                alert("Некорректный email (нет @)");
-                return;
-            }
-            if (password.length < 6) {
-                alert("Пароль должен быть не менее 6 символов");
-                return;
-            }
-
-            try {
-                await createUserWithEmailAndPassword(auth, email, password);
-                alert("Регистрация успешна! Вы вошли в аккаунт.");
-            } catch (error) {
-                console.log("🔥 error.code =", error.code);
-                console.log("🔥 error.message =", error.message);
-
-                if (error.code === 'auth/email-already-in-use') {
-                    alert("Этот email уже зарегистрирован.\nНажмите «Войти», чтобы войти в существующий аккаунт.");
-                } else if (error.code === 'auth/weak-password') {
-                    alert("Слишком слабый пароль (минимум 6 символов).");
-                } else if (error.code === 'auth/invalid-email') {
-                    alert("Некорректный формат email.");
-                } else if (error.code === 'auth/operation-not-allowed') {
-                    alert("Регистрация через Email/Password не включена.\nВключите Email/Password в Firebase Console → Authentication → Sign-in method.");
-                } else {
-                    alert("Ошибка регистрации: " + (error.code || error.message));
-                }
-            }
-        });
-
-        // --- ВХОД ЧЕРЕЗ GOOGLE ---
-        googleLoginBtn.addEventListener('click', () => {
-            signInWithPopup(auth, googleProvider).catch((err) => {
-                console.log("🔥 Google error.code =", err.code);
-                alert("Ошибка Google: " + (err.code || err.message));
-            });
-        });
-
-        // --- ВХОД ЧЕРЕЗ GITHUB (ЧЕРЕЗ ПЕРЕНАПРАВЛЕНИЕ) ---
-        githubLoginBtn.addEventListener('click', async () => {
-            try {
-                await signInWithRedirect(auth, githubProvider);
-            } catch (error) {
-                console.log("🔥 GitHub redirect error.code =", error.code);
-                alert("Ошибка GitHub: " + (error.code || error.message));
-            }
-        });
-
-        // --- ОБРАБОТКА РЕЗУЛЬТАТА ПОСЛЕ ПЕРЕНАПРАВЛЕНИЯ (GOOGLE И GITHUB) ---
-        getRedirectResult(auth).then(async (result) => {
-            if (!result) return;
-
-            const providerId = result.providerId || result.user?.providerData?.[0]?.providerId;
-            console.log("✅ Вернулись с редиректа, провайдер:", providerId);
-
-            const pendingToken = sessionStorage.getItem('pendingGithubToken');
-
-            // Сценарий: вошли через Google после попытки привязать GitHub
-            if (pendingToken && providerId === 'google.com') {
-                try {
-                    const pendingCred = GithubAuthProvider.credential(pendingToken);
-                    await linkWithCredential(result.user, pendingCred);
-                    alert("Успешно! Аккаунты связаны. Теперь вы можете входить через GitHub или Google.");
-                } catch (linkError) {
-                    console.log("🔥 link error.code =", linkError.code);
-                    alert("Не удалось связать аккаунты: " + linkError.message);
-                } finally {
-                    sessionStorage.removeItem('pendingGithubToken');
-                    sessionStorage.removeItem('pendingGithubEmail');
-                }
-            }
-        }).catch((error) => {
-            console.error("Ошибка при возврате с редиректа:", error);
-            if (error.code !== 'auth/popup-closed-by-user') {
-                alert("Ошибка после перенаправления: " + (error.code || error.message));
-            }
-        });
-
-        // --- ВЫХОД ---
-        codLogoutBtn.addEventListener('click', () => {
-            signOut(auth).catch((err) => console.error("Ошибка при выходе:", err));
-        });
-
-        // --- ОТОБРАЖЕНИЕ КАБИНЕТА / ФОРМЫ ВХОДА ---
-        function getProviderName(user) {
-            const providerId = user.providerData[0]?.providerId;
-            if (providerId === 'google.com') return 'Google';
-            if (providerId === 'github.com') return 'GitHub';
-            if (providerId === 'password') return 'Email / Пароль';
-            return 'Неизвестно';
+        if (!email || !password) {
+            alert("Введите email и пароль");
+            return;
+        }
+        if (password.length < 6) {
+            alert("Пароль должен быть не менее 6 символов");
+            return;
         }
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                authActions.style.display = "none";
-                opsContainer.classList.add('hidden-when-logged');
-                userProfile.textContent = "";
+        setBusy(true);
+        try {
+            await createUserWithEmailAndPassword(auth, email, password);
+            alert("Регистрация успешна! Вы вошли в аккаунт.");
+        } catch (error) {
+            console.log("🔥 error.code =", error.code);
+            console.log("🔥 error.message =", error.message);
+            showError(error);
+        } finally {
+            setBusy(false);
+        }
+    });
 
-                codCabinet.style.display = "block";
-
-                const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
-                codNick.textContent = nick;
-                codEmail.textContent = user.email || '—';
-                codProvider.textContent = getProviderName(user);
-                codUid.textContent = user.uid;
-
-                if (user.photoURL) {
-                    codAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
-                } else {
-                    codAvatar.textContent = nick.charAt(0).toUpperCase();
-                }
+    // --- ВХОД ЧЕРЕЗ GOOGLE ---
+    googleLoginBtn.addEventListener('click', async () => {
+        if (signingIn) return;
+        setBusy(true);
+        try {
+            await signInWithPopup(auth, googleProvider);
+        } catch (err) {
+            console.log("🔥 Google error.code =", err.code);
+            if (err.code === "auth/popup-blocked") {
+                try { await signInWithRedirect(auth, googleProvider); return; }
+                catch (e2) { showError(e2); }
             } else {
-                authActions.style.display = "flex";
-                opsContainer.classList.remove('hidden-when-logged');
-                userProfile.textContent = "";
-
-                codCabinet.style.display = "none";
+                showError(err);
             }
-        });
-    </script>
-</body>
-</html>
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    // --- ВХОД ЧЕРЕЗ GITHUB (ЧЕРЕЗ ПЕРЕНАПРАВЛЕНИЕ) ---
+    githubLoginBtn.addEventListener('click', async () => {
+        if (signingIn) return;
+        setBusy(true);
+        try {
+            await signInWithRedirect(auth, githubProvider);
+        } catch (error) {
+            console.log("🔥 GitHub redirect error.code =", error.code);
+            showError(error);
+        } finally {
+            setBusy(false);
+        }
+    });
+
+    // --- ОБРАБОТКА РЕЗУЛЬТАТА ПОСЛЕ ПЕРЕНАПРАВЛЕНИЯ ---
+    getRedirectResult(auth).then(async (result) => {
+        if (!result) return;
+        const providerId = result.providerId || result.user?.providerData?.[0]?.providerId;
+        const pendingToken = sessionStorage.getItem('pendingGithubToken');
+        if (pendingToken && providerId === 'google.com') {
+            try {
+                const pendingCred = GithubAuthProvider.credential(pendingToken);
+                await linkWithCredential(result.user, pendingCred);
+                alert("Успешно! Аккаунты связаны.");
+            } catch (linkError) {
+                showError(linkError);
+            } finally {
+                sessionStorage.removeItem('pendingGithubToken');
+                sessionStorage.removeItem('pendingGithubEmail');
+            }
+        }
+    }).catch((error) => {
+        console.error("Ошибка при возврате с редиректа:", error);
+        if (error.code !== 'auth/popup-closed-by-user') showError(error);
+    });
+
+    // --- ВЫХОД ---
+    codLogoutBtn.addEventListener('click', () => {
+        signOut(auth).catch((err) => console.error("Ошибка при выходе:", err));
+    });
+
+    function getProviderName(user) {
+        const providerId = user.providerData[0]?.providerId;
+        if (providerId === 'google.com') return 'Google';
+        if (providerId === 'github.com') return 'GitHub';
+        if (providerId === 'password') return 'Email / Пароль';
+        return 'Неизвестно';
+    }
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            authActions.style.display = "none";
+            opsContainer.classList.add('hidden-when-logged');
+            userProfile.textContent = "";
+            codCabinet.style.display = "block";
+
+            const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
+            codNick.textContent = nick;
+            codEmail.textContent = user.email || '—';
+            codProvider.textContent = getProviderName(user);
+            codUid.textContent = user.uid;
+
+            if (user.photoURL) {
+                codAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
+            } else {
+                codAvatar.textContent = nick.charAt(0).toUpperCase();
+            }
+        } else {
+            authActions.style.display = "flex";
+            opsContainer.classList.remove('hidden-when-logged');
+            userProfile.textContent = "";
+            codCabinet.style.display = "none";
+        }
+    });
+</script>
