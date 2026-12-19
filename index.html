@@ -2,17 +2,17 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Суперкары</title>
+    <title>Call of Duty — Легендарные Операции</title>
     <style>
-        /* ===== GTA VICE CITY STYLE ДЛЯ ВСЕЙ СТРАНИЦЫ ===== */
+        /* ===== CALL OF DUTY STYLE ДЛЯ ВСЕЙ СТРАНИЦЫ ===== */
         body {
             margin: 0;
             background:
-                radial-gradient(circle at 20% 10%, rgba(255, 47, 180, 0.25), transparent 45%),
-                radial-gradient(circle at 85% 90%, rgba(0, 255, 204, 0.22), transparent 50%),
-                linear-gradient(160deg, #1a0b2e 0%, #2a0a3a 35%, #0b1a2e 70%, #0f1015 100%);
+                radial-gradient(circle at 15% 10%, rgba(255, 140, 0, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(0, 200, 255, 0.18), transparent 50%),
+                linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 35%, #0b1218 70%, #05070a 100%);
             background-attachment: fixed;
-            color: #fff;
+            color: #e8f0e8;
             font-family: 'Arial', sans-serif;
             display: flex;
             flex-direction: column;
@@ -32,10 +32,10 @@
             background: linear-gradient(
                 115deg,
                 transparent 42%,
-                rgba(0, 255, 204, 0.06) 50%,
+                rgba(255, 140, 0, 0.06) 50%,
                 transparent 58%
             );
-            animation: viceSweep 9s linear infinite;
+            animation: codSweep 9s linear infinite;
             pointer-events: none;
             z-index: 0;
         }
@@ -44,8 +44,8 @@
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(rgba(255, 47, 180, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+                linear-gradient(rgba(255, 140, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 200, 255, 0.04) 1px, transparent 1px);
             background-size: 60px 60px;
             pointer-events: none;
             z-index: 0;
@@ -59,21 +59,21 @@
 
         h1 {
             font-size: 42px;
-            letter-spacing: 4px;
+            letter-spacing: 5px;
             text-transform: uppercase;
             margin-bottom: 30px;
-            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 0 12px rgba(255, 47, 180, 0.7))
-                    drop-shadow(0 0 25px rgba(0, 255, 204, 0.35));
+            filter: drop-shadow(0 0 12px rgba(255, 140, 0, 0.7))
+                    drop-shadow(0 0 25px rgba(0, 200, 255, 0.35));
             text-align: center;
         }
 
         .auth-btn {
-            background: linear-gradient(90deg, #ff2fb4, #00ffcc);
-            color: #0f1015;
+            background: linear-gradient(90deg, #ff8c00, #00c8ff);
+            color: #05070a;
             border: none;
             padding: 12px 22px;
             font-size: 15px;
@@ -84,23 +84,23 @@
             cursor: pointer;
             margin-bottom: 25px;
             transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
-            box-shadow: 0 0 18px rgba(255, 47, 180, 0.55);
+            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
         }
         .auth-btn:hover {
             transform: translateY(-2px);
             filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 255, 204, 0.7);
+            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
         }
         .auth-btn:active {
             transform: translateY(0);
         }
         .google-btn {
-            background: linear-gradient(90deg, #ff2fb4, #ff6bd6);
-            box-shadow: 0 0 18px rgba(255, 47, 180, 0.6);
+            background: linear-gradient(90deg, #ff8c00, #ff6bd6);
+            box-shadow: 0 0 18px rgba(255, 140, 0, 0.6);
         }
         .github-btn {
-            background: linear-gradient(90deg, #00ffcc, #00b3a0);
-            box-shadow: 0 0 18px rgba(0, 255, 204, 0.55);
+            background: linear-gradient(90deg, #00c8ff, #00b3a0);
+            box-shadow: 0 0 18px rgba(0, 200, 255, 0.55);
         }
         .register-btn {
             background: linear-gradient(90deg, #ffd93b, #ff9a3b);
@@ -110,8 +110,8 @@
         .user-info {
             margin-bottom: 20px;
             font-size: 16px;
-            color: #00ffcc;
-            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+            color: #00c8ff;
+            text-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
         }
 
         .email-auth {
@@ -124,20 +124,20 @@
         .email-auth input {
             padding: 12px 14px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 47, 180, 0.45);
-            background: rgba(26, 12, 46, 0.75);
+            border: 1px solid rgba(255, 140, 0, 0.45);
+            background: rgba(10, 15, 10, 0.75);
             color: #fff;
             font-size: 14px;
             outline: none;
             transition: border-color 0.3s, box-shadow 0.3s;
-            box-shadow: inset 0 0 12px rgba(255, 47, 180, 0.15);
+            box-shadow: inset 0 0 12px rgba(255, 140, 0, 0.15);
         }
         .email-auth input::placeholder {
             color: rgba(255, 255, 255, 0.5);
         }
         .email-auth input:focus {
-            border-color: #00ffcc;
-            box-shadow: 0 0 14px rgba(0, 255, 204, 0.55), inset 0 0 12px rgba(0, 255, 204, 0.15);
+            border-color: #00c8ff;
+            box-shadow: 0 0 14px rgba(0, 200, 255, 0.55), inset 0 0 12px rgba(0, 200, 255, 0.15);
         }
         .email-auth-buttons {
             display: flex;
@@ -156,15 +156,15 @@
             max-width: 1000px;
         }
         .card {
-            background: linear-gradient(160deg, rgba(42, 10, 58, 0.9) 0%, rgba(11, 26, 46, 0.9) 100%);
-            border: 1px solid rgba(255, 47, 180, 0.5);
+            background: linear-gradient(160deg, rgba(26, 31, 26, 0.9) 0%, rgba(11, 18, 24, 0.9) 100%);
+            border: 1px solid rgba(255, 140, 0, 0.5);
             border-radius: 16px;
             width: 280px;
             overflow: hidden;
             transition: 0.3s;
             box-shadow:
                 0 5px 20px rgba(0, 0, 0, 0.6),
-                0 0 18px rgba(255, 47, 180, 0.25);
+                0 0 18px rgba(255, 140, 0, 0.25);
             position: relative;
         }
         .card::after {
@@ -172,21 +172,21 @@
             position: absolute;
             inset: 0;
             border-radius: 16px;
-            border: 1px solid rgba(0, 255, 204, 0.25);
+            border: 1px solid rgba(0, 200, 255, 0.25);
             pointer-events: none;
         }
         .card:hover {
             transform: translateY(-10px);
-            border-color: #00ffcc;
+            border-color: #00c8ff;
             box-shadow:
-                0 0 25px rgba(0, 255, 204, 0.55),
-                0 0 45px rgba(255, 47, 180, 0.45);
+                0 0 25px rgba(0, 200, 255, 0.55),
+                0 0 45px rgba(255, 140, 0, 0.45);
         }
         .card img {
             width: 100%;
             height: 160px;
             object-fit: cover;
-            filter: saturate(1.15) contrast(1.05);
+            filter: saturate(1.1) contrast(1.05) brightness(0.95);
         }
         .info {
             padding: 15px;
@@ -196,37 +196,37 @@
             font-size: 20px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 47, 180, 0.6));
+            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
         }
         .info p {
-            color: #cfd6e6;
+            color: #c8d0c8;
             font-size: 14px;
             line-height: 1.4;
-            text-shadow: 0 0 4px rgba(0, 255, 204, 0.15);
+            text-shadow: 0 0 4px rgba(0, 200, 255, 0.15);
         }
 
-        /* ===== GTA VICE CITY MINI CABINET ===== */
-        .vice-cabinet {
+        /* ===== CALL OF DUTY MINI CABINET ===== */
+        .cod-cabinet {
             display: none;
             width: 420px;
             max-width: 100%;
-            background: linear-gradient(160deg, #1a0b2e 0%, #2a0a3a 40%, #0b1a2e 100%);
+            background: linear-gradient(160deg, #0a0f0a 0%, #1a1f1a 40%, #0b1218 100%);
             border-radius: 18px;
             padding: 28px 26px 22px;
             box-shadow:
-                0 0 0 2px #ff2fb4,
-                0 0 25px rgba(255, 47, 180, 0.55),
-                0 0 60px rgba(0, 255, 204, 0.25),
-                inset 0 0 40px rgba(255, 47, 180, 0.08);
+                0 0 0 2px #ff8c00,
+                0 0 25px rgba(255, 140, 0, 0.55),
+                0 0 60px rgba(0, 200, 255, 0.25),
+                inset 0 0 40px rgba(255, 140, 0, 0.08);
             position: relative;
             overflow: hidden;
-            animation: viceFadeIn 0.5s ease;
+            animation: codFadeIn 0.5s ease;
         }
-        .vice-cabinet::before {
+        .cod-cabinet::before {
             content: "";
             position: absolute;
             top: -50%;
@@ -236,86 +236,86 @@
             background: linear-gradient(
                 115deg,
                 transparent 40%,
-                rgba(0, 255, 204, 0.12) 50%,
+                rgba(0, 200, 255, 0.12) 50%,
                 transparent 60%
             );
-            animation: viceSweep 6s linear infinite;
+            animation: codSweep 6s linear infinite;
             pointer-events: none;
         }
-        .vice-cabinet::after {
+        .cod-cabinet::after {
             content: "";
             position: absolute;
             inset: 0;
             border-radius: 18px;
-            border: 1px solid rgba(0, 255, 204, 0.35);
+            border: 1px solid rgba(0, 200, 255, 0.35);
             pointer-events: none;
         }
-        .vice-header {
+        .cod-header {
             display: flex;
             align-items: center;
             gap: 14px;
             margin-bottom: 18px;
         }
-        .vice-avatar {
+        .cod-avatar {
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ff2fb4, #00ffcc);
+            background: linear-gradient(135deg, #ff8c00, #00c8ff);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 28px;
             font-weight: bold;
-            color: #0f1015;
-            box-shadow: 0 0 18px rgba(255, 47, 180, 0.7);
+            color: #05070a;
+            box-shadow: 0 0 18px rgba(255, 140, 0, 0.7);
             flex-shrink: 0;
             overflow: hidden;
         }
-        .vice-avatar img {
+        .cod-avatar img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .vice-title {
+        .cod-title {
             font-size: 13px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: #00ffcc;
-            text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+            color: #00c8ff;
+            text-shadow: 0 0 8px rgba(0, 200, 255, 0.8);
             margin: 0 0 4px;
         }
-        .vice-nick {
+        .cod-nick {
             font-size: 26px;
             font-weight: bold;
             margin: 0;
-            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            background: linear-gradient(90deg, #ff8c00, #ffd93b, #00c8ff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 0 6px rgba(255, 47, 180, 0.6));
+            filter: drop-shadow(0 0 6px rgba(255, 140, 0, 0.6));
             word-break: break-word;
             line-height: 1.15;
         }
-        .vice-divider {
+        .cod-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, #ff2fb4, #00ffcc, transparent);
+            background: linear-gradient(90deg, transparent, #ff8c00, #00c8ff, transparent);
             margin: 14px 0;
         }
-        .vice-row {
+        .cod-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 9px 0;
             font-size: 14px;
         }
-        .vice-row .label {
-            color: #00ffcc;
+        .cod-row .label {
+            color: #00c8ff;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-size: 11px;
             opacity: 0.9;
         }
-        .vice-row .value {
+        .cod-row .value {
             color: #fff;
             font-weight: bold;
             text-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
@@ -323,7 +323,7 @@
             text-align: right;
             max-width: 65%;
         }
-        .vice-logout {
+        .cod-logout {
             margin-top: 18px;
             width: 100%;
             padding: 12px;
@@ -334,24 +334,24 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            color: #0f1015;
-            background: linear-gradient(90deg, #ff2fb4, #00ffcc);
-            box-shadow: 0 0 18px rgba(255, 47, 180, 0.55);
+            color: #05070a;
+            background: linear-gradient(90deg, #ff8c00, #00c8ff);
+            box-shadow: 0 0 18px rgba(255, 140, 0, 0.55);
             transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
         }
-        .vice-logout:hover {
+        .cod-logout:hover {
             transform: translateY(-2px);
             filter: brightness(1.1);
-            box-shadow: 0 0 28px rgba(0, 255, 204, 0.7);
+            box-shadow: 0 0 28px rgba(0, 200, 255, 0.7);
         }
-        .vice-logout:active {
+        .cod-logout:active {
             transform: translateY(0);
         }
-        @keyframes viceFadeIn {
+        @keyframes codFadeIn {
             from { opacity: 0; transform: translateY(15px) scale(0.97); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
         }
-        @keyframes viceSweep {
+        @keyframes codSweep {
             from { transform: translateX(-60%) rotate(0deg); }
             to   { transform: translateX(60%) rotate(0deg); }
         }
@@ -362,32 +362,32 @@
 </head>
 <body>
 
-<h1>Легендарные Мощные Машины</h1>
+<h1>Call of Duty • Легендарные Операции</h1>
 
-    <!-- ===== МИНИ ЛИЧНЫЙ КАБИНЕТ В СТИЛЕ GTA VICE CITY ===== -->
-    <div id="vice-cabinet" class="vice-cabinet">
-        <div class="vice-header">
-            <div class="vice-avatar" id="vice-avatar">V</div>
+    <!-- ===== МИНИ ЛИЧНЫЙ КАБИНЕТ В СТИЛЕ CALL OF DUTY ===== -->
+    <div id="cod-cabinet" class="cod-cabinet">
+        <div class="cod-header">
+            <div class="cod-avatar" id="cod-avatar">C</div>
             <div>
-                <p class="vice-title">Личный кабинет • Vice City</p>
-                <h2 class="vice-nick" id="vice-nick">Гость</h2>
+                <p class="cod-title">Личный кабинет • Call of Duty</p>
+                <h2 class="cod-nick" id="cod-nick">Гость</h2>
             </div>
         </div>
-        <div class="vice-divider"></div>
-        <div class="vice-row">
+        <div class="cod-divider"></div>
+        <div class="cod-row">
             <span class="label">Почта</span>
-            <span class="value" id="vice-email">—</span>
+            <span class="value" id="cod-email">—</span>
         </div>
-        <div class="vice-row">
+        <div class="cod-row">
             <span class="label">Способ входа</span>
-            <span class="value" id="vice-provider">—</span>
+            <span class="value" id="cod-provider">—</span>
         </div>
-        <div class="vice-row">
+        <div class="cod-row">
             <span class="label">UID</span>
-            <span class="value" id="vice-uid">—</span>
+            <span class="value" id="cod-uid">—</span>
         </div>
-        <div class="vice-divider"></div>
-        <button type="button" id="vice-logout" class="vice-logout">Выйти из аккаунта</button>
+        <div class="cod-divider"></div>
+        <button type="button" id="cod-logout" class="cod-logout">Выйти из аккаунта</button>
     </div>
 
     <div id="user-profile" class="user-info"></div>
@@ -407,28 +407,28 @@
         <button type="button" id="github-login" class="auth-btn github-btn">Войти через GitHub</button>
     </div>
 
-    <div class="container" id="cars-container">
+    <div class="container" id="ops-container">
         <div class="card">
-            <img src="images/car_1.jpg" alt="image" width="600" height="375"> 
+            <img src="images/op_1.jpg" alt="Operation" width="600" height="375">
             <div class="info">
-                <h3>Neon GT</h3>
-                <p>Быстрый спорткар с футуристичным дизайном и невероятной динамикой разгона.</p>
+                <h3>Operation Nightfall</h3>
+                <p>Ночная спецоперация в городских джунглях. Стелс, снайперская поддержка и эвакуация под огнём.</p>
             </div>
         </div>
 
         <div class="card">
-            <img src="images/car_2.jpg" alt="image" width="600" height="375"> 
+            <img src="images/op_2.jpg" alt="Operation" width="600" height="375">
             <div class="info">
-                <h3>Viper R</h3>
-                <p>Трековый зверь с ревом мощного мотора и агрессивным аэродинамическим обвесом.</p>
+                <h3>Operation Desert Storm</h3>
+                <p>Штурмовая миссия в пустыне. Танковая поддержка, дымовые завесы и захват стратегических точек.</p>
             </div>
         </div>
 
         <div class="card">
-            <img src="images/car_3.jpg" alt="image" width="600" height="375"> 
+            <img src="images/op_3.jpg" alt="Operation" width="600" height="375">
             <div class="info">
-                <h3>Shadow X</h3>
-                <p>Черная молния для ночных дорог. Совершенство стиля и высоких технологий.</p>
+                <h3>Operation Blackout</h3>
+                <p>Глубокая разведка в тёмных водах. Подводные дроны, минирование и перехват вражеских коммуникаций.</p>
             </div>
         </div>
     </div>
@@ -475,15 +475,15 @@
         const githubLoginBtn = document.getElementById('github-login');
         const authActions = document.getElementById('auth-actions');
         const userProfile = document.getElementById('user-profile');
-        const carsContainer = document.getElementById('cars-container');
+        const opsContainer = document.getElementById('ops-container');
 
-        const viceCabinet = document.getElementById('vice-cabinet');
-        const viceNick = document.getElementById('vice-nick');
-        const viceEmail = document.getElementById('vice-email');
-        const viceProvider = document.getElementById('vice-provider');
-        const viceUid = document.getElementById('vice-uid');
-        const viceAvatar = document.getElementById('vice-avatar');
-        const viceLogoutBtn = document.getElementById('vice-logout');
+        const codCabinet = document.getElementById('cod-cabinet');
+        const codNick = document.getElementById('cod-nick');
+        const codEmail = document.getElementById('cod-email');
+        const codProvider = document.getElementById('cod-provider');
+        const codUid = document.getElementById('cod-uid');
+        const codAvatar = document.getElementById('cod-avatar');
+        const codLogoutBtn = document.getElementById('cod-logout');
 
         const emailInput = document.getElementById('email-input');
         const passwordInput = document.getElementById('password-input');
@@ -623,7 +623,7 @@
         });
 
         // --- ВЫХОД ---
-        viceLogoutBtn.addEventListener('click', () => {
+        codLogoutBtn.addEventListener('click', () => {
             signOut(auth).catch((err) => console.error("Ошибка при выходе:", err));
         });
 
@@ -639,28 +639,28 @@
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 authActions.style.display = "none";
-                carsContainer.classList.add('hidden-when-logged');
+                opsContainer.classList.add('hidden-when-logged');
                 userProfile.textContent = "";
 
-                viceCabinet.style.display = "block";
+                codCabinet.style.display = "block";
 
                 const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
-                viceNick.textContent = nick;
-                viceEmail.textContent = user.email || '—';
-                viceProvider.textContent = getProviderName(user);
-                viceUid.textContent = user.uid;
+                codNick.textContent = nick;
+                codEmail.textContent = user.email || '—';
+                codProvider.textContent = getProviderName(user);
+                codUid.textContent = user.uid;
 
                 if (user.photoURL) {
-                    viceAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
+                    codAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
                 } else {
-                    viceAvatar.textContent = nick.charAt(0).toUpperCase();
+                    codAvatar.textContent = nick.charAt(0).toUpperCase();
                 }
             } else {
                 authActions.style.display = "flex";
-                carsContainer.classList.remove('hidden-when-logged');
+                opsContainer.classList.remove('hidden-when-logged');
                 userProfile.textContent = "";
 
-                viceCabinet.style.display = "none";
+                codCabinet.style.display = "none";
             }
         });
     </script>
