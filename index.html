@@ -22,7 +22,6 @@
             position: relative;
             overflow-x: hidden;
         }
-        /* Анимированный неоновый "блик" по фону */
         body::before {
             content: "";
             position: fixed;
@@ -40,7 +39,6 @@
             pointer-events: none;
             z-index: 0;
         }
-        /* Тонкая неоновая сетка-горизонт */
         body::after {
             content: "";
             position: fixed;
@@ -73,7 +71,6 @@
             text-align: center;
         }
 
-        /* Стили для кнопки авторизации */
         .auth-btn {
             background: linear-gradient(90deg, #ff2fb4, #00ffcc);
             color: #0f1015;
@@ -117,7 +114,6 @@
             text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
         }
 
-        /* Стили для формы email/пароль */
         .email-auth {
             display: flex;
             flex-direction: column;
@@ -359,7 +355,6 @@
             from { transform: translateX(-60%) rotate(0deg); }
             to   { transform: translateX(60%) rotate(0deg); }
         }
-        /* Скрытие контента, когда открыт кабинет */
         .hidden-when-logged {
             display: none !important;
         }
@@ -464,6 +459,13 @@
             measurementId: "G-YXTPSXDFVK"
         };
 
+        // Проверка apiKey
+        if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "undefined") {
+            console.error("❌ apiKey не задан в firebaseConfig!");
+        } else {
+            console.log("✅ apiKey загружен, длина:", firebaseConfig.apiKey.length);
+        }
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         
@@ -476,7 +478,6 @@
         const userProfile = document.getElementById('user-profile');
         const carsContainer = document.getElementById('cars-container');
 
-        // Элементы кабинета Vice City
         const viceCabinet = document.getElementById('vice-cabinet');
         const viceNick = document.getElementById('vice-nick');
         const viceEmail = document.getElementById('vice-email');
@@ -485,74 +486,100 @@
         const viceAvatar = document.getElementById('vice-avatar');
         const viceLogoutBtn = document.getElementById('vice-logout');
 
-        // Элементы email/пароль
         const emailInput = document.getElementById('email-input');
         const passwordInput = document.getElementById('password-input');
         const emailLoginBtn = document.getElementById('email-login');
         const emailRegisterBtn = document.getElementById('email-register');
 
-      // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
-emailLoginBtn.addEventListener('click', async () => {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+        // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
+        emailLoginBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
 
-    if (!email || !password) {
-        alert("Введите email и пароль");
-        return;
-    }
+            console.log(">>> ВХОД: email =", email, "| длина пароля =", password.length);
 
-    try {
-        await signInWithEmailAndPassword(auth, email, password);
-    } catch (error) {
-        console.log("Код ошибки:", error.code); // смотрим в консоли
-        if (error.code === 'auth/user-not-found') {
-            alert("Аккаунт с таким email не найден. Нажмите «Регистрация».");
-        } else if (error.code === 'auth/wrong-password') {
-            alert("Неверный пароль.");
-        } else if (error.code === 'auth/invalid-email') {
-            alert("Некорректный email.");
-        } else if (error.code === 'auth/operation-not-allowed') {
-            alert("Вход через Email/Пароль не включён в Firebase Console.");
-        } else {
-            alert("Ошибка входа: " + error.code);
-        }
-    }
-});
+            if (!email || !password) {
+                alert("Введите email и пароль");
+                return;
+            }
+            if (!email.includes('@')) {
+                alert("Некорректный email (нет @)");
+                return;
+            }
+            if (password.length < 6) {
+                alert("Пароль должен быть не менее 6 символов");
+                return;
+            }
 
-// --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
-emailRegisterBtn.addEventListener('click', async () => {
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                console.log("✅ Вход успешен");
+            } catch (error) {
+                console.log("🔥 error.code =", error.code);
+                console.log("🔥 error.message =", error.message);
 
-    if (!email || !password) {
-        alert("Введите email и пароль");
-        return;
-    }
-    if (password.length < 6) {
-        alert("Пароль должен быть не менее 6 символов");
-        return;
-    }
+                if (error.code === 'auth/invalid-credential' ||
+                    error.code === 'auth/wrong-password' ||
+                    error.code === 'auth/user-not-found') {
+                    alert("Неверный email или пароль.\nЕсли аккаунта ещё нет — нажмите «Регистрация».");
+                } else if (error.code === 'auth/invalid-email') {
+                    alert("Некорректный формат email.");
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    alert("Вход через Email/Password не включён.\nВключите его в Firebase Console → Authentication → Sign-in method.");
+                } else if (error.code === 'auth/too-many-requests') {
+                    alert("Слишком много попыток входа. Попробуйте позже.");
+                } else {
+                    alert("Ошибка входа: " + (error.code || error.message));
+                }
+            }
+        });
 
-    try {
-        await createUserWithEmailAndPassword(auth, email, password);
-        alert("Регистрация успешна! Вы вошли в аккаунт.");
-    } catch (error) {
-        console.log("Код ошибки:", error.code);
-        if (error.code === 'auth/email-already-in-use') {
-            alert("Этот email уже зарегистрирован. Нажмите «Войти».");
-        } else if (error.code === 'auth/weak-password') {
-            alert("Слишком слабый пароль (минимум 6 символов).");
-        } else if (error.code === 'auth/invalid-email') {
-            alert("Некорректный email.");
-        } else {
-            alert("Ошибка регистрации: " + error.code);
-        }
-    }
-});
+        // --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
+        emailRegisterBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            console.log(">>> РЕГИСТРАЦИЯ: email =", email, "| длина пароля =", password.length);
+
+            if (!email || !password) {
+                alert("Введите email и пароль");
+                return;
+            }
+            if (!email.includes('@')) {
+                alert("Некорректный email (нет @)");
+                return;
+            }
+            if (password.length < 6) {
+                alert("Пароль должен быть не менее 6 символов");
+                return;
+            }
+
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                alert("Регистрация успешна! Вы вошли в аккаунт.");
+            } catch (error) {
+                console.log("🔥 error.code =", error.code);
+                console.log("🔥 error.message =", error.message);
+
+                if (error.code === 'auth/email-already-in-use') {
+                    alert("Этот email уже зарегистрирован.\nНажмите «Войти», чтобы войти в существующий аккаунт.");
+                } else if (error.code === 'auth/weak-password') {
+                    alert("Слишком слабый пароль (минимум 6 символов).");
+                } else if (error.code === 'auth/invalid-email') {
+                    alert("Некорректный формат email.");
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    alert("Регистрация через Email/Password не включена.\nВключите Email/Password в Firebase Console → Authentication → Sign-in method.");
+                } else {
+                    alert("Ошибка регистрации: " + (error.code || error.message));
+                }
+            }
+        });
+
         // --- ВХОД ЧЕРЕЗ GOOGLE ---
         googleLoginBtn.addEventListener('click', () => {
             signInWithPopup(auth, googleProvider).catch((err) => {
-                alert("Ошибка Google: " + err.message);
+                console.log("🔥 Google error.code =", err.code);
+                alert("Ошибка Google: " + (err.code || err.message));
             });
         });
 
@@ -572,7 +599,8 @@ emailRegisterBtn.addEventListener('click', async () => {
 
                     await signInWithRedirect(auth, googleProvider);
                 } else {
-                    alert("Ошибка GitHub: " + error.message);
+                    console.log("🔥 GitHub error.code =", error.code);
+                    alert("Ошибка GitHub: " + (error.code || error.message));
                 }
             }
         });
@@ -615,34 +643,28 @@ emailRegisterBtn.addEventListener('click', async () => {
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // Скрываем форму входа и карточки машин
                 authActions.style.display = "none";
                 carsContainer.classList.add('hidden-when-logged');
                 userProfile.textContent = "";
 
-                // Показываем кабинет Vice City
                 viceCabinet.style.display = "block";
 
-                // Заполняем данные
                 const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
                 viceNick.textContent = nick;
                 viceEmail.textContent = user.email || '—';
                 viceProvider.textContent = getProviderName(user);
                 viceUid.textContent = user.uid;
 
-                // Аватар: фото если есть, иначе первая буква ника
                 if (user.photoURL) {
                     viceAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
                 } else {
                     viceAvatar.textContent = nick.charAt(0).toUpperCase();
                 }
             } else {
-                // Показываем форму входа и карточки машин
                 authActions.style.display = "flex";
                 carsContainer.classList.remove('hidden-when-logged');
                 userProfile.textContent = "";
 
-                // Скрываем кабинет
                 viceCabinet.style.display = "none";
             }
         });
