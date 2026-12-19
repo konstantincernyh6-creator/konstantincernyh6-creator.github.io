@@ -4,48 +4,119 @@
     <meta charset="UTF-8">
     <title>Суперкары</title>
     <style>
+        /* ===== GTA VICE CITY STYLE ДЛЯ ВСЕЙ СТРАНИЦЫ ===== */
         body {
             margin: 0;
-            background-color: #0f1015;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(255, 47, 180, 0.25), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(0, 255, 204, 0.22), transparent 50%),
+                linear-gradient(160deg, #1a0b2e 0%, #2a0a3a 35%, #0b1a2e 70%, #0f1015 100%);
+            background-attachment: fixed;
             color: #fff;
-            font-family: Arial, sans-serif;
+            font-family: 'Arial', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
         }
+        /* Анимированный неоновый "блик" по фону */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 42%,
+                rgba(0, 255, 204, 0.06) 50%,
+                transparent 58%
+            );
+            animation: viceSweep 9s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Тонкая неоновая сетка-горизонт */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 47, 180, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+        }
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
         h1 {
-            color: #00ffcc;
-            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+            font-size: 42px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
             margin-bottom: 30px;
+            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 12px rgba(255, 47, 180, 0.7))
+                    drop-shadow(0 0 25px rgba(0, 255, 204, 0.35));
+            text-align: center;
         }
+
         /* Стили для кнопки авторизации */
         .auth-btn {
-            background-color: #4285F4;
-            color: white;
+            background: linear-gradient(90deg, #ff2fb4, #00ffcc);
+            color: #0f1015;
             border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+            padding: 12px 22px;
+            font-size: 15px;
             font-weight: bold;
-            border-radius: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 10px;
             cursor: pointer;
             margin-bottom: 25px;
-            transition: background-color 0.3s, transform 0.2s;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+            box-shadow: 0 0 18px rgba(255, 47, 180, 0.55);
         }
         .auth-btn:hover {
-            background-color: #357ae8;
             transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 0 28px rgba(0, 255, 204, 0.7);
         }
         .auth-btn:active {
             transform: translateY(0);
         }
+        .google-btn {
+            background: linear-gradient(90deg, #ff2fb4, #ff6bd6);
+            box-shadow: 0 0 18px rgba(255, 47, 180, 0.6);
+        }
+        .github-btn {
+            background: linear-gradient(90deg, #00ffcc, #00b3a0);
+            box-shadow: 0 0 18px rgba(0, 255, 204, 0.55);
+        }
+        .register-btn {
+            background: linear-gradient(90deg, #ffd93b, #ff9a3b);
+            box-shadow: 0 0 18px rgba(255, 217, 59, 0.55);
+        }
+
         .user-info {
             margin-bottom: 20px;
             font-size: 16px;
             color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
         }
+
         /* Стили для формы email/пароль */
         .email-auth {
             display: flex;
@@ -55,17 +126,22 @@
             width: 280px;
         }
         .email-auth input {
-            padding: 10px 12px;
-            border-radius: 5px;
-            border: 1px solid #333;
-            background: #1a1c23;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 47, 180, 0.45);
+            background: rgba(26, 12, 46, 0.75);
             color: #fff;
             font-size: 14px;
             outline: none;
-            transition: border-color 0.3s;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-shadow: inset 0 0 12px rgba(255, 47, 180, 0.15);
+        }
+        .email-auth input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
         }
         .email-auth input:focus {
             border-color: #00ffcc;
+            box-shadow: 0 0 14px rgba(0, 255, 204, 0.55), inset 0 0 12px rgba(0, 255, 204, 0.15);
         }
         .email-auth-buttons {
             display: flex;
@@ -75,13 +151,7 @@
             flex: 1;
             margin-bottom: 0;
         }
-        .register-btn {
-            background-color: #00ffcc;
-            color: #0f1015;
-        }
-        .register-btn:hover {
-            background-color: #00d4b0;
-        }
+
         .container {
             display: flex;
             gap: 20px;
@@ -90,35 +160,57 @@
             max-width: 1000px;
         }
         .card {
-            background: #1a1c23;
-            border: 1px solid #333;
-            border-radius: 12px;
+            background: linear-gradient(160deg, rgba(42, 10, 58, 0.9) 0%, rgba(11, 26, 46, 0.9) 100%);
+            border: 1px solid rgba(255, 47, 180, 0.5);
+            border-radius: 16px;
             width: 280px;
             overflow: hidden;
             transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.6),
+                0 0 18px rgba(255, 47, 180, 0.25);
+            position: relative;
+        }
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            pointer-events: none;
         }
         .card:hover {
             transform: translateY(-10px);
             border-color: #00ffcc;
-            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+            box-shadow:
+                0 0 25px rgba(0, 255, 204, 0.55),
+                0 0 45px rgba(255, 47, 180, 0.45);
         }
         .card img {
             width: 100%;
             height: 160px;
             object-fit: cover;
+            filter: saturate(1.15) contrast(1.05);
         }
         .info {
             padding: 15px;
         }
         .info h3 {
             margin: 0 0 10px;
-            color: #ff007f;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ff2fb4, #ffd93b, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 6px rgba(255, 47, 180, 0.6));
         }
         .info p {
-            color: #aaa;
+            color: #cfd6e6;
             font-size: 14px;
             line-height: 1.4;
+            text-shadow: 0 0 4px rgba(0, 255, 204, 0.15);
         }
 
         /* ===== GTA VICE CITY MINI CABINET ===== */
