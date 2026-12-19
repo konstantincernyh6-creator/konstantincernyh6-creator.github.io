@@ -459,7 +459,6 @@
             measurementId: "G-YXTPSXDFVK"
         };
 
-        // Проверка apiKey
         if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "undefined") {
             console.error("❌ apiKey не задан в firebaseConfig!");
         } else {
@@ -583,48 +582,44 @@
             });
         });
 
-        // --- ВХОД ЧЕРЕЗ GITHUB С ПЕРЕНАПРАВЛЕНИЕМ ---
+        // --- ВХОД ЧЕРЕЗ GITHUB (ЧЕРЕЗ ПЕРЕНАПРАВЛЕНИЕ) ---
         githubLoginBtn.addEventListener('click', async () => {
             try {
-                await signInWithPopup(auth, githubProvider);
+                await signInWithRedirect(auth, githubProvider);
             } catch (error) {
-                if (error.code === 'auth/account-exists-with-different-credential') {
-                    const email = error.customData.email;
-                    const pendingCred = GithubAuthProvider.credentialFromError(error);
-
-                    sessionStorage.setItem('pendingGithubToken', pendingCred.accessToken);
-                    sessionStorage.setItem('pendingGithubEmail', email);
-
-                    alert(`Аккаунт с почтой ${email} уже существует.\nСейчас вы будете перенаправлены на страницу входа через Google, чтобы привязать к нему GitHub.`);
-
-                    await signInWithRedirect(auth, googleProvider);
-                } else {
-                    console.log("🔥 GitHub error.code =", error.code);
-                    alert("Ошибка GitHub: " + (error.code || error.message));
-                }
+                console.log("🔥 GitHub redirect error.code =", error.code);
+                alert("Ошибка GitHub: " + (error.code || error.message));
             }
         });
 
-        // --- ПРОВЕРКА РЕЗУЛЬТАТА ПОСЛЕ ВОЗВРАТА С GOOGLE ---
+        // --- ОБРАБОТКА РЕЗУЛЬТАТА ПОСЛЕ ПЕРЕНАПРАВЛЕНИЯ (GOOGLE И GITHUB) ---
         getRedirectResult(auth).then(async (result) => {
-            if (result) {
-                const pendingToken = sessionStorage.getItem('pendingGithubToken');
-                
-                if (pendingToken) {
-                    try {
-                        const pendingCred = GithubAuthProvider.credential(pendingToken);
-                        await linkWithCredential(result.user, pendingCred);
-                        alert("Успешно! Аккаунты связаны. Теперь вы можете входить через GitHub или Google.");
-                    } catch (linkError) {
-                        alert("Не удалось связать аккаунты: " + linkError.message);
-                    } finally {
-                        sessionStorage.removeItem('pendingGithubToken');
-                        sessionStorage.removeItem('pendingGithubEmail');
-                    }
+            if (!result) return;
+
+            const providerId = result.providerId || result.user?.providerData?.[0]?.providerId;
+            console.log("✅ Вернулись с редиректа, провайдер:", providerId);
+
+            const pendingToken = sessionStorage.getItem('pendingGithubToken');
+
+            // Сценарий: вошли через Google после попытки привязать GitHub
+            if (pendingToken && providerId === 'google.com') {
+                try {
+                    const pendingCred = GithubAuthProvider.credential(pendingToken);
+                    await linkWithCredential(result.user, pendingCred);
+                    alert("Успешно! Аккаунты связаны. Теперь вы можете входить через GitHub или Google.");
+                } catch (linkError) {
+                    console.log("🔥 link error.code =", linkError.code);
+                    alert("Не удалось связать аккаунты: " + linkError.message);
+                } finally {
+                    sessionStorage.removeItem('pendingGithubToken');
+                    sessionStorage.removeItem('pendingGithubEmail');
                 }
             }
         }).catch((error) => {
             console.error("Ошибка при возврате с редиректа:", error);
+            if (error.code !== 'auth/popup-closed-by-user') {
+                alert("Ошибка после перенаправления: " + (error.code || error.message));
+            }
         });
 
         // --- ВЫХОД ---
