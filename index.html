@@ -491,22 +491,64 @@
         const emailLoginBtn = document.getElementById('email-login');
         const emailRegisterBtn = document.getElementById('email-register');
 
-        // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
-        emailLoginBtn.addEventListener('click', async () => {
-            const email = emailInput.value.trim();
-            const password = passwordInput.value;
+      // --- ВХОД ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
+emailLoginBtn.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
 
-            if (!email || !password) {
-                alert("Введите email и пароль");
-                return;
-            }
+    if (!email || !password) {
+        alert("Введите email и пароль");
+        return;
+    }
 
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-            } catch (error) {
-                alert("Ошибка входа: " + error.message);
-            }
-        });
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+        console.log("Код ошибки:", error.code); // смотрим в консоли
+        if (error.code === 'auth/user-not-found') {
+            alert("Аккаунт с таким email не найден. Нажмите «Регистрация».");
+        } else if (error.code === 'auth/wrong-password') {
+            alert("Неверный пароль.");
+        } else if (error.code === 'auth/invalid-email') {
+            alert("Некорректный email.");
+        } else if (error.code === 'auth/operation-not-allowed') {
+            alert("Вход через Email/Пароль не включён в Firebase Console.");
+        } else {
+            alert("Ошибка входа: " + error.code);
+        }
+    }
+});
+
+// --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
+emailRegisterBtn.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        alert("Введите email и пароль");
+        return;
+    }
+    if (password.length < 6) {
+        alert("Пароль должен быть не менее 6 символов");
+        return;
+    }
+
+    try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        alert("Регистрация успешна! Вы вошли в аккаунт.");
+    } catch (error) {
+        console.log("Код ошибки:", error.code);
+        if (error.code === 'auth/email-already-in-use') {
+            alert("Этот email уже зарегистрирован. Нажмите «Войти».");
+        } else if (error.code === 'auth/weak-password') {
+            alert("Слишком слабый пароль (минимум 6 символов).");
+        } else if (error.code === 'auth/invalid-email') {
+            alert("Некорректный email.");
+        } else {
+            alert("Ошибка регистрации: " + error.code);
+        }
+    }
+});
 
         // --- РЕГИСТРАЦИЯ ЧЕРЕЗ EMAIL И ПАРОЛЬ ---
         emailRegisterBtn.addEventListener('click', async () => {
