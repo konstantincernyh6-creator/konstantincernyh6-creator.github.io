@@ -221,19 +221,6 @@
         }
         .admin-panel .note-list li { border-left-color: #00c8ff; }
         .admin-panel .note-meta { color: #ffd93b; }
-
-        /* ===== PUSH BUTTON ===== */
-        .push-btn {
-            margin-top: 12px; width: 100%; padding: 10px 14px; border: none; border-radius: 10px;
-            font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;
-            cursor: pointer; color: #05070a;
-            background: linear-gradient(90deg, #00c8ff, #00b3a0);
-            box-shadow: 0 0 14px rgba(0,200,255,0.45);
-            transition: transform 0.2s, filter 0.2s;
-        }
-        .push-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
-        .push-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-        .push-status { margin-top: 8px; font-size: 12px; color: #9aa39a; text-align: center; }
     </style>
 </head>
 <body>
@@ -255,10 +242,6 @@
         <div class="cod-row"><span class="label">UID</span><span class="value" id="cod-uid">—</span></div>
         <div class="cod-divider"></div>
         <button type="button" id="cod-logout" class="cod-logout">Выйти из аккаунта</button>
-
-        <!-- Кнопка включения push -->
-        <button type="button" id="push-enable-btn" class="push-btn">🔔 Включить уведомления</button>
-        <div class="push-status" id="push-status"></div>
     </div>
 
     <div id="user-profile" class="user-info"></div>
@@ -318,10 +301,8 @@
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
         import { 
             getFirestore, collection, addDoc, deleteDoc, doc,
-            query, orderBy, onSnapshot, serverTimestamp, collectionGroup,
-            setDoc, getDoc
+            query, orderBy, onSnapshot, serverTimestamp, collectionGroup
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-        import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDppXugKlNCW9eywWLJ65plk8k0Zq2wDxA",
@@ -337,10 +318,6 @@
         const ADMIN_EMAILS = [
             "your-admin@example.com"
         ];
-
-        // ===== ВСТАВЬТЕ СЮДА VAPID PUBLIC KEY ИЗ FIREBASE =====
-        // Firebase Console → Project Settings → Cloud Messaging → Web configuration → VAPID public key
-        const VAPID_PUBLIC_KEY = "ВСТАВЬТЕ_СЮДА_VAPID_PUBLIC_KEY";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -379,9 +356,6 @@
         const adminPanel = document.getElementById('admin-panel');
         const adminNoteList = document.getElementById('admin-note-list');
         const adminNoteEmpty = document.getElementById('admin-note-empty');
-
-        const pushEnableBtn = document.getElementById('push-enable-btn');
-        const pushStatus = document.getElementById('push-status');
 
         const ERRORS = {
             "auth/cancelled-popup-request": "Окно входа было закрыто или запущено второй раз.",
@@ -538,9 +512,6 @@
                     authorEmail: user.email || '',
                     createdAt: serverTimestamp()
                 });
-
-                // ===== ЛОКАЛЬНОЕ PUSH-УВЕДОМЛЕНИЕ =====
-                showLocalNotification("Заметка добавлена", text);
             } catch (err) { alert(err.message); }
         });
 
@@ -557,4 +528,64 @@
                         text: d.data().text,
                         author: d.data().authorName || 'Без имени',
                         email: d.data().authorEmail || '',
-                       
+                        date: d.data().createdAt?.toDate().toLocaleString() || ''
+                    };
+                });
+                renderNoteList(adminNoteList, adminNoteEmpty, items, true);
+            }, e => console.error('admin notes:', e));
+        }
+
+        // ===== ОТОБРАЖЕНИЕ =====
+        function getProviderName(user) {
+            const pid = user.providerData[0]?.providerId;
+            if (pid === 'google.com') return 'Google';
+            if (pid === 'github.com') return 'GitHub';
+            if (pid === 'password') return 'Email / Пароль';
+            return 'Неизвестно';
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                authActions.style.display = "none";
+                opsContainer.classList.add('hidden-when-logged');
+                userProfile.textContent = "";
+                codCabinet.style.display = "block";
+                notesPanel.style.display = "block";
+
+                const nick = user.displayName || user.email?.split('@')[0] || 'Гость';
+                codNick.textContent = nick;
+                codEmail.textContent = user.email || '—';
+                codProvider.textContent = getProviderName(user);
+                codUid.textContent = user.uid;
+
+                if (user.photoURL) {
+                    codAvatar.innerHTML = `<img src="${user.photoURL}" alt="avatar">`;
+                } else {
+                    codAvatar.textContent = nick.charAt(0).toUpperCase();
+                }
+
+                watchMyNotes(user.uid);
+
+                // Админ-панель
+                const isAdmin = ADMIN_EMAILS.includes((user.email || '').toLowerCase());
+                if (isAdmin) {
+                    adminPanel.style.display = 'block';
+                    watchAllNotes();
+                } else {
+                    adminPanel.style.display = 'none';
+                    if (unsubAdminNotes) { unsubAdminNotes(); unsubAdminNotes = null; }
+                }
+            } else {
+                authActions.style.display = "flex";
+                opsContainer.classList.remove('hidden-when-logged');
+                userProfile.textContent = "";
+                codCabinet.style.display = "none";
+                notesPanel.style.display = "none";
+                adminPanel.style.display = "none";
+                watchMyNotes(null);
+                if (unsubAdminNotes) { unsubAdminNotes(); unsubAdminNotes = null; }
+            }
+        });
+    </script>
+</body>
+</html>
